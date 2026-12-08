@@ -15,6 +15,7 @@ Rekaluna is a browser-based daily printing workspace for small print shops: prep
 ## Reference
 
 - [Shortcuts](./pintas.md) — every keyboard shortcut in the app.
+- [PDF tools](./pdf-tools.md) — what Rekaluna does with PDFs, and external tools for the rest.
 - [Privacy](./privacy.md) — what stays on your device and what leaves it.
 - [FAQ](./faq.md) · [Troubleshooting](./kendala.md)
 
@@ -38,6 +39,7 @@ Rekaluna adalah ruang kerja cetak harian berbasis browser untuk percetakan kecil
 ## Referensi
 
 - [Pintasan](./pintas.md) — semua pintasan keyboard di aplikasi.
+- [Alat PDF](./pdf-tools.md) — apa yang Rekaluna lakukan dengan PDF, dan alat eksternal untuk sisanya.
 - [Privasi](./privacy.md) — apa yang tetap di perangkat Anda dan apa yang keluar.
 - [FAQ](./faq.md) · [Kendala](./kendala.md)
 

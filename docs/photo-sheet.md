@@ -21,7 +21,7 @@ Drag thumbnails to set the print order — or use **Reverse** and **Shuffle** in
 Drop a PDF to pick specific pages (portraits, forms, certificates). Each page becomes its own sheet item.
 
 - **Keep original PDF size** prints every PDF page at its own physical size (great for certificates).
-- Turn it off to scale PDF pages onto the selected paper with a 5 mm margin.
+- Turn it off to scale PDF pages onto the selected paper inside the sheet margins (5 mm on regular paper).
 
 ## Before you print
 
@@ -59,7 +59,7 @@ Seret thumbnail untuk mengatur urutan cetak — atau pakai **Balik** dan **Acak*
 Jatuhkan PDF untuk memilih halaman tertentu (pas foto, formulir, sertifikat). Tiap halaman jadi satu item lembar.
 
 - **Pertahankan ukuran asli PDF** mencetak setiap halaman PDF sesuai ukuran fisiknya (cocok untuk sertifikat).
-- Matikan opsi untuk menyesuaikan halaman PDF ke kertas terpilih dengan margin 5 mm.
+- Matikan opsi untuk menyesuaikan halaman PDF ke kertas terpilih di dalam margin lembar (5 mm pada kertas biasa).
 
 ## Sebelum mencetak
 

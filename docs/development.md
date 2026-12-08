@@ -38,7 +38,7 @@ The dev server listens on `0.0.0.0:5173`.
 - Local-first: no network calls in features. New capabilities must default to on-device processing.
 - No invented prices or printer capabilities anywhere in code or copy.
 - `docs/` markdown is the single source of truth — the site renders the same files.
-- Tests are plain `node:test` files with no extra runner. The Photo Sheet suite covers layout math, PDF structure, and export pipeline; `quickprint-orientation.test.mjs` guard-checks editor source invariants.
+- Tests are plain `node:test` files with no extra runner. The suite covers Photo Sheet layout math, PDF structure and the export pipeline, queue pricing math, preflight warnings, and editor interaction math (`editor-core.test.mjs`); `quickprint-orientation.test.mjs` guard-checks editor source invariants.
 <!-- id -->
 # Pengembangan
 
@@ -79,4 +79,4 @@ Server dev mendengarkan `0.0.0.0:5173`.
 - Local-first: tidak ada panggilan jaringan di fitur. Kemampuan baru harus diproses di perangkat.
 - Tidak ada harga atau kemampuan printer yang dikarang di mana pun.
 - Markdown `docs/` adalah sumber kebenaran tunggal — situs merender berkas yang sama.
-- Test adalah berkas `node:test` polos tanpa runner tambahan. Suite Photo Sheet mencakup matematika tata letak, struktur PDF, dan pipeline ekspor; `quickprint-orientation.test.mjs` menjaga invarian sumber editor.
+- Test adalah berkas `node:test` polos tanpa runner tambahan. Suite mencakup matematika tata letak Photo Sheet, struktur PDF dan pipeline ekspor, matematika harga antrean, peringatan pemeriksaan, dan matematika interaksi editor (`editor-core.test.mjs`); `quickprint-orientation.test.mjs` menjaga invarian sumber editor.

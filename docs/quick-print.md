@@ -1,14 +1,14 @@
 <!-- en -->
 # Quick Print
 
-Quick Print is a free-form sheet composer: place images, screenshots, and PDF pages exactly where you want them, then print.
+Quick Print is a free-form sheet composer: place images and screenshots exactly where you want them, then print.
 
 ## Adding content
 
 - **Add images** — choose image files (JPEG, PNG, WebP).
 - **Paste** (`Ctrl V`) — paste a screenshot or copied image straight onto the sheet.
 - **Add frame** — an empty placeholder you can fill later by dropping an image onto it.
-- **PDF pages** — in [Photo Sheet](./photo-sheet.md) you can pull single PDF pages in; in Quick Print you can print PDFs by adding their rendered pages.
+- **PDF pages** — Quick Print works with images; to place PDF pages on a sheet, use [Photo Sheet](./photo-sheet.md).
 
 ## Editing
 
@@ -41,14 +41,14 @@ The **Preflight check** panel flags empty frames, objects outside the paper, and
 <!-- id -->
 # Quick Print
 
-Quick Print adalah penyusun lembar bebas: letakkan gambar, tangkapan layar, dan halaman PDF persis di posisi yang Anda mau, lalu cetak.
+Quick Print adalah penyusun lembar bebas: letakkan gambar dan tangkapan layar persis di posisi yang Anda mau, lalu cetak.
 
 ## Menambahkan isi
 
 - **Tambah gambar** — pilih berkas gambar (JPEG, PNG, WebP).
 - **Tempel** (`Ctrl V`) — tempel tangkapan layar atau gambar langsung ke lembar.
 - **Tambah bingkai** — placeholder kosong yang bisa diisi dengan menjatuhkan gambar ke atasnya.
-- **Halaman PDF** — di [Photo Sheet](./photo-sheet.md) Anda bisa menarik halaman PDF satuan.
+- **Halaman PDF** — Quick Print bekerja dengan gambar; untuk meletakkan halaman PDF di lembar, gunakan [Photo Sheet](./photo-sheet.md).
 
 ## Mengedit
 
