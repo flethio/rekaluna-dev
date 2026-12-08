@@ -8,6 +8,7 @@ import { AppShell } from "./components/AppShell";
 import { SettingsModal } from "./components/SettingsModal";
 import { MobileSearch, MoreSheet } from "./components/MobileSheets";
 import { CommandProvider } from "./lib/commands";
+import { QueueProvider } from "./lib/queue";
 import { ToastProvider } from "./lib/toast";
 import { initTheme } from "./lib/theme";
 import { Icon } from "./lib/icons";
@@ -16,6 +17,8 @@ import PageLoading from "./components/PageLoading";
 import {
   WorkspacePage,
   QuickPrintPage,
+  QueuePage,
+  DocsPage,
   PriceDeskPage,
   ResourcesPage,
   SupportPage,
@@ -81,19 +84,24 @@ function App() {
   return (
     <CommandProvider navigate={(p) => nav(p)} openModal={openModal}>
       <ToastProvider>
-        <AppShell onOpenModal={openModal}>
-          <Suspense fallback={<PageLoading />}>
-            <Routes>
-              <Route path="/" element={<WorkspacePage />} />
-              <Route path="/print" element={<QuickPrintPage />} />
-              <Route path="/price" element={<PriceDeskPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
-              <Route path="/support" element={<SupportPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </AppShell>
+        <QueueProvider>
+          <AppShell onOpenModal={openModal}>
+            <Suspense fallback={<PageLoading />}>
+              <Routes>
+                <Route path="/" element={<WorkspacePage />} />
+                <Route path="/print" element={<QuickPrintPage />} />
+                <Route path="/queue" element={<QueuePage />} />
+                <Route path="/docs" element={<DocsPage />} />
+                <Route path="/docs/:slug" element={<DocsPage />} />
+                <Route path="/price" element={<PriceDeskPage />} />
+                <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/support" element={<SupportPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </AppShell>
+        </QueueProvider>
 
         <SettingsModal open={modal === "settings"} onClose={closeModal} />
         <MobileSearch open={modal === "mobile-search"} onClose={closeModal} />
