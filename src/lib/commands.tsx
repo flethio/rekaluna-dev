@@ -125,6 +125,8 @@ export function CommandProvider({
     const builtins: Command[] = [
       { id: "go-workspace", label: t("goWorkspace"), icon: "house", group: t("navigation"), run: (c) => c.navigate("/") },
       { id: "go-print", label: t("openQuickPrint"), icon: "print", group: t("navigation"), keywords: ["print", "cetak", "image"], run: (c) => c.navigate("/print") },
+      { id: "go-queue", label: t("openPrintQueue"), icon: "layers", group: t("navigation"), keywords: ["queue", "antrean", "batch", "jobs"], run: (c) => c.navigate("/queue") },
+      { id: "go-docs", label: t("openDocs"), icon: "book", group: t("navigation"), keywords: ["docs", "help", "documentation", "bantuan", "panduan"], run: (c) => c.navigate("/docs") },
       { id: "go-price", label: t("openPriceDesk"), icon: "calculator", group: t("navigation"), keywords: ["price", "harga", "cash"], run: (c) => c.navigate("/price") },
       { id: "go-resources", label: t("openResourceCenter"), icon: "folder", group: t("navigation"), keywords: ["resources", "driver", "pdf"], run: (c) => c.navigate("/resources") },
       { id: "go-support", label: t("openSupportDonate"), icon: "heart", group: t("navigation"), keywords: ["donate", "support"], run: (c) => c.navigate("/support") },
@@ -277,7 +279,7 @@ export function CommandProvider({
                     setOpen(false);
                   }}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm text-left transition-snappy ${
-                    i === active ? "bg-[rgba(156,28,38,0.08)]" : "hover:bg-[rgba(26,26,27,0.04)]"
+                    i === active ? "bg-[rgba(79,70,229,0.08)]" : "hover:bg-[rgba(26,26,27,0.04)]"
                   }`}
                 >
                   <span

@@ -16,25 +16,30 @@ import {
   computeSlots,
   gridFor,
   paperSize,
-  shouldRotate,
   sheetSize,
   type MmRect,
 } from "./photoSheetLayout";
 import { buildPdf } from "./photoSheetPdf";
 import { buildZip } from "./photoSheetZip";
 import {
+  buildSheetPages,
   createImageLoader,
   downloadBytes,
   renderSheetJpeg,
   sharePdf,
   type PhotoSheetPage,
-  type RenderPhoto,
 } from "./photoSheetRender";
 import { Icon } from "../../lib/icons";
 import { useStorage } from "../../lib/storage-hooks";
-import type { PhotoSheetPrefs } from "../../lib/storage";
+import type { PhotoSheetPrefs, PhotoSheetPaper } from "../../lib/storage";
 import { useI18n } from "../../lib/i18n";
 import { useToast } from "../../lib/toast";
+import { useQueue } from "../../lib/queue";
+import PresetBar from "../../components/PresetBar";
+import PreflightPanel from "../../components/PreflightPanel";
+import { photoSheetPreflight } from "../../lib/preflight";
+import { useToolShortcuts } from "../../lib/useToolShortcuts";
+import type { Preset } from "../../lib/presets";
 
 interface PhotoImage {
   id: string;
@@ -179,43 +184,22 @@ export default function PhotoSheetBuilder({ open, onClose }: { open: boolean; on
   const hasPdf = images.some((image) => image.pdfPage !== undefined);
   const activePaper = paperSize(settings.paper);
 
-  const models = useMemo<PhotoSheetPage[]>(() => {
-    return sheets.map((sheet) => {
-      if ("pdf" in sheet) {
-        const pdf: RenderPhoto = {
-          src: sheet.pdf.src,
-          name: sheet.pdf.name,
-          width: sheet.pdf.width,
-          height: sheet.pdf.height,
-        };
-        return {
-          kind: "pdf",
-          widthMm: originalPdfSize ? ptToMm(pdf.width) : size.widthMm,
-          heightMm: originalPdfSize ? ptToMm(pdf.height) : size.heightMm,
-          cells: [],
-          pdf,
-          pdfMarginMm: originalPdfSize ? 0 : 5,
-        };
-      }
-      return {
-        kind: "photos",
-        widthMm: size.widthMm,
-        heightMm: size.heightMm,
-        cells: layout.slots.map((rect, index) => {
-          const photo = sheet.photos[index];
-          return {
-            rect,
-            photo: photo
-              ? { src: photo.src, name: photo.name, width: photo.width, height: photo.height }
-              : undefined,
-            rotate: photo
-              ? shouldRotate(photo, layout.cellWidth, layout.cellHeight, settings.autoRotate)
-              : false,
-          };
-        }),
-      };
-    });
-  }, [sheets, layout, originalPdfSize, size, settings.autoRotate]);
+  // One source of truth shared with the print queue (job renderer).
+  const models = useMemo<PhotoSheetPage[]>(
+    () =>
+      buildSheetPages(images, {
+        paper: settings.paper,
+        orientation: settings.orientation,
+        perPage: settings.perPage,
+        gap: settings.gap,
+        borderMm: settings.borderMm,
+        fit: settings.fit === "crop" ? "crop" : "fit",
+        cutLines: settings.cutLines,
+        autoRotate: settings.autoRotate,
+        originalPdfSize,
+      }),
+    [images, settings, originalPdfSize],
+  );
 
   const currentModel = models[pageIndex];
   const pageNumbers = useMemo(
@@ -321,6 +305,85 @@ export default function PhotoSheetBuilder({ open, onClose }: { open: boolean; on
       return out;
     } finally {
       loader.clear();
+    }
+  };
+
+  const { addJob } = useQueue();
+
+  const applyPreset = (preset: Preset) => {
+    if (preset.target !== "photo-sheet") return;
+    updatePrefs({
+      paper: preset.paper as PhotoSheetPaper,
+      orientation: preset.orientation,
+      perPage: preset.perPage,
+      gap: preset.gap,
+      borderMm: preset.borderMm as 0 | 2 | 4,
+      fit: preset.fit === "crop" ? "crop" : "fit",
+      cutLines: preset.cutLines,
+      autoRotate: preset.autoRotate,
+    });
+    toast.push(t("presetApplied"), "success");
+  };
+
+  const saveCurrentPreset = () => ({
+    target: "photo-sheet" as const,
+    paper: settings.paper,
+    orientation: settings.orientation,
+    perPage: settings.perPage,
+    gap: settings.gap,
+    borderMm: settings.borderMm,
+    fit: settings.fit === "crop" ? ("crop" as const) : ("fit" as const),
+    cutLines: settings.cutLines,
+    autoRotate: settings.autoRotate,
+  });
+
+  const preflightIssues = useMemo(
+    () =>
+      photoSheetPreflight(
+        images.map((image) => ({ name: image.name, width: image.width, height: image.height, pdfPage: image.pdfPage })),
+        {
+          perPage: settings.perPage,
+          gap: settings.gap,
+          borderMm: settings.borderMm,
+          fit: settings.fit === "crop" ? "crop" : "fit",
+          autoRotate: settings.autoRotate,
+          originalPdfSize,
+        },
+        { widthMm: layout.cellWidth, heightMm: layout.cellHeight },
+      ),
+    [images, settings, layout, originalPdfSize],
+  );
+
+  const addToQueue = async () => {
+    if (!images.length || busy) return;
+    try {
+      const photos = await Promise.all(
+        images.map(async (image) => {
+          const blob = await fetch(image.src).then((response) => response.blob());
+          return { blob, name: image.name, width: image.width, height: image.height, pdfPage: image.pdfPage };
+        }),
+      );
+      addJob({
+        name: `${t("photoSheet")} · ${settings.paper}`,
+        source: {
+          kind: "photo-sheet",
+          config: {
+            paper: settings.paper,
+            orientation: settings.orientation,
+            perPage: settings.perPage,
+            gap: settings.gap,
+            borderMm: settings.borderMm,
+            fit: settings.fit === "crop" ? "crop" : "fit",
+            cutLines: settings.cutLines,
+            autoRotate: settings.autoRotate,
+            originalPdfSize,
+          },
+          photos,
+        },
+      });
+      toast.push(t("addToQueue"), "success");
+    } catch {
+      toast.push(t("exportFailed"), "error");
     }
   };
 
@@ -459,6 +522,12 @@ export default function PhotoSheetBuilder({ open, onClose }: { open: boolean; on
       setBusy(null);
     }
   };
+
+  useToolShortcuts({
+    onPrint: () => { if (images.length && !busy) void printSheets(); },
+    onSave: () => { if (images.length && !busy) void downloadPdf(); },
+    enabled: open,
+  });
 
   const downloadJpg = async () => {
     if (!images.length || busy || !currentModel) return;
@@ -624,6 +693,18 @@ export default function PhotoSheetBuilder({ open, onClose }: { open: boolean; on
           <div className="grid grid-cols-1 lg:grid-cols-[330px_minmax(0,1fr)] gap-4 items-start max-w-[1320px] mx-auto">
             {/* Left: photos + setup */}
             <div className="space-y-4 min-w-0">
+              <section className="card px-3 py-2.5">
+                <PresetBar
+                  target="photo-sheet"
+                  userPresets={data.presets}
+                  printer={data.printer}
+                  onApply={applyPreset}
+                  onSaveCurrent={saveCurrentPreset}
+                  onSave={(preset) => update((d) => ({ ...d, presets: [...d.presets, preset] }))}
+                  onDelete={(id) => update((d) => ({ ...d, presets: d.presets.filter((item) => item.id !== id) }))}
+                />
+              </section>
+              <PreflightPanel issues={preflightIssues} />
               <section className="card p-3 md:p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-semibold text-sm">{t("photoOrder")}</h3>
@@ -1111,6 +1192,17 @@ export default function PhotoSheetBuilder({ open, onClose }: { open: boolean; on
             )}
           </p>
           <div className="flex flex-wrap items-stretch gap-1.5 md:gap-2">
+            <button
+              className="btn btn-secondary !py-2.5 flex-col !items-center !gap-0"
+              title={t("addToQueue")}
+              onClick={() => void addToQueue()}
+              disabled={!images.length || !!busy}
+            >
+              <span className="flex items-center gap-1.5 text-xs font-medium">
+                <Icon name="layers" /> {t("queueShort")}
+              </span>
+              <span className="text-2xs opacity-70">{t("addToQueue")}</span>
+            </button>
             <button
               className="btn btn-primary !py-2.5 grow md:grow-0"
               onClick={() => void printSheets()}

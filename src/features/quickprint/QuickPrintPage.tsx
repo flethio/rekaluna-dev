@@ -4,6 +4,16 @@ import { Icon } from "../../lib/icons";
 import { useStorage } from "../../lib/storage-hooks";
 import { storage, uid } from "../../lib/storage";
 import { useI18n } from "../../lib/i18n";
+import { useToast } from "../../lib/toast";
+import { useQueue, toJobObjects } from "../../lib/queue";
+import { useToolShortcuts } from "../../lib/useToolShortcuts";
+import { renderQuickPrintCanvas } from "../queue/jobRender";
+import { canvasToJpegBytes, createImageLoader, downloadBytes } from "./photoSheetRender";
+import { buildPdf } from "./photoSheetPdf";
+import PresetBar from "../../components/PresetBar";
+import PreflightPanel from "../../components/PreflightPanel";
+import { quickPrintPreflight } from "../../lib/preflight";
+import type { Preset } from "../../lib/presets";
 import PhotoSheetBuilder from "./PhotoSheetBuilder";
 import { usePageMotion, usePanelMotion } from "../../lib/motion";
 
@@ -630,6 +640,81 @@ export default function QuickPrintPage() {
     setPrefs({ orientation });
   };
 
+  const { addJob } = useQueue();
+  const toast = useToast();
+
+  const addToQueue = () => {
+    if (!objectCount) return;
+    addJob({
+      name: `${t("quickPrint")} · ${prefs.paper}`,
+      source: {
+        kind: "quick-print",
+        config: {
+          paper: prefs.paper as PaperSize,
+          orientation: prefs.orientation,
+          margin: MARGINS[prefs.margin as Margin] ?? 10,
+          background: paperBackground,
+        },
+        objects: toJobObjects(objects),
+      },
+    });
+    toast.push(t("addToQueue"), "success");
+  };
+
+  const applyPreset = (preset: Preset) => {
+    if (preset.target !== "quick-print") return;
+    const marginKey = (Object.entries(MARGINS) as Array<[Margin, number]>)
+      .sort((a, b) => Math.abs(a[1] - preset.margin) - Math.abs(b[1] - preset.margin))[0][0];
+    setPrefs({
+      paper: preset.paper,
+      orientation: preset.orientation,
+      margin: marginKey,
+      background: preset.background,
+    });
+    toast.push(t("presetApplied"), "success");
+  };
+
+  const saveCurrentPreset = () => ({
+    target: "quick-print" as const,
+    paper: prefs.paper as PaperSize,
+    orientation: prefs.orientation,
+    margin: MARGINS[prefs.margin as Margin] ?? 10,
+    background: paperBackground,
+  });
+
+  const preflightIssues = useMemo(
+    () => quickPrintPreflight(objects, { compWidthMm: paperWidth, compHeightMm: paperHeight }),
+    [objects, paperWidth, paperHeight],
+  );
+
+  const savePdf = async () => {
+    if (!objectCount) return;
+    const loader = createImageLoader();
+    try {
+      const canvas = await renderQuickPrintCanvas(
+        toJobObjects(objects),
+        {
+          paper: prefs.paper as PaperSize,
+          orientation: prefs.orientation,
+          margin: MARGINS[prefs.margin as Margin] ?? 10,
+          background: paperBackground,
+        },
+        loader,
+      );
+      const jpeg = await canvasToJpegBytes(canvas);
+      canvas.width = 0;
+      canvas.height = 0;
+      const bytes = buildPdf([{ jpeg, widthMm: printPaperWidth, heightMm: printPaperHeight }]);
+      downloadBytes(bytes, "rekaluna-quick-print.pdf", "application/pdf");
+      toast.push(t("pdfDownloaded"), "success");
+      storage.addRecent({ kind: "print", label: t("qpTitle"), meta: t("downloadPdf") });
+    } catch {
+      toast.push(t("exportFailed"), "error");
+    } finally {
+      loader.clear();
+    }
+  };
+
   const printSheet = useCallback(async () => {
     const source = document.getElementById("print-area");
     if (!source || objectsRef.current.length === 0) return;
@@ -763,6 +848,14 @@ export default function QuickPrintPage() {
     }
     window.setTimeout(cleanup, 120000);
   }, [paperBackground, paperHeight, paperWidth, prefs.orientation, printPaperHeight, printPaperWidth, t]);
+
+  useToolShortcuts({
+    onPrint: () => { if (objectCount) void printSheet(); },
+    onSave: () => { void savePdf(); },
+    onUndo: undo,
+    onRedo: redo,
+    enabled: !photoSheetOpen,
+  });
 
   useEffect(() => {
     const onPrintRequest = () => { void printSheet(); };
@@ -952,8 +1045,22 @@ export default function QuickPrintPage() {
           <button className="btn btn-secondary" onClick={undo} disabled={!undoStack.current.length}><Icon name="undo" /> {t("undo")}</button>
           <button className="btn btn-secondary" onClick={redo} disabled={!redoStack.current.length}><Icon name="rotate-right" /> {t("redo")}</button>
           <button className="btn btn-secondary" onClick={handleClear} disabled={!objectCount}><Icon name="trash" /> {t("clearSheet")}</button>
+          <button className="btn btn-secondary" onClick={addToQueue} disabled={!objectCount}><Icon name="layers" /> {t("queueShort")}</button>
+          <button className="btn btn-secondary" onClick={() => void savePdf()} disabled={!objectCount}><Icon name="file-pdf" /> PDF</button>
           <button className="btn btn-primary" onClick={() => void printSheet()} disabled={!objectCount}><Icon name="print" /> {t("printSheet")}</button>
         </div>
+      </div>
+
+      <div className="card px-3 py-2 mb-4 no-print">
+        <PresetBar
+          target="quick-print"
+          userPresets={data.presets}
+          printer={data.printer}
+          onApply={applyPreset}
+          onSaveCurrent={saveCurrentPreset}
+          onSave={(preset) => update((d) => ({ ...d, presets: [...d.presets, preset] }))}
+          onDelete={(id) => update((d) => ({ ...d, presets: d.presets.filter((item) => item.id !== id) }))}
+        />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
@@ -1101,7 +1208,7 @@ export default function QuickPrintPage() {
 
               {objects.length === 0 && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none" style={{ color: "#858b91" }}>
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "#f8e9ea", color: "#9C1C26" }}><Icon name="image" size="lg" /></div>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "#EEF2FF", color: "#4F46E5" }}><Icon name="image" size="lg" /></div>
                   <div className="font-semibold text-sm" style={{ color: "#4b5055" }}>{t("emptyTitle")}</div>
                   <p className="text-xs mt-1 max-w-[230px]">{t("emptyHint")}</p>
                 </div>
@@ -1123,7 +1230,7 @@ export default function QuickPrintPage() {
                       transform: "rotate(" + item.rotation + "deg)",
                       transformOrigin: "center center", zIndex: item.zIndex,
                       cursor: "move", touchAction: "none",
-                      outline: isDropTarget ? "2px solid #1677d2" : active ? "2px solid #9C1C26" : "none",
+                      outline: isDropTarget ? "2px solid #1677d2" : active ? "2px solid #4F46E5" : "none",
                       outlineOffset: isDropTarget || active ? "2px" : "0",
                     }}
                     title={item.name}
@@ -1140,7 +1247,7 @@ export default function QuickPrintPage() {
                     </div>
                     {active && (
                       <>
-                        <div className="absolute inset-0 pointer-events-none no-print" style={{ border: "1px solid #9C1C26", borderRadius: shape.borderRadius }} />
+                        <div className="absolute inset-0 pointer-events-none no-print" style={{ border: "1px solid #4F46E5", borderRadius: shape.borderRadius }} />
                         {selectedCount <= 1 && (
                           <>
                             <div className="absolute left-1/2 -top-5 -translate-x-1/2 w-px h-4 no-print" style={{ background: "var(--brand)" }} />
@@ -1303,6 +1410,7 @@ export default function QuickPrintPage() {
         </section>
 
         <aside ref={inspectorRef} className="space-y-4 no-print">
+          <PreflightPanel issues={preflightIssues} compact />
           <div className="card p-1.5 grid grid-cols-3 gap-1" role="tablist" aria-label={t("inspector")}>
             {([
               { id: "page", label: t("paper"), icon: "file-pdf" },
@@ -1315,7 +1423,7 @@ export default function QuickPrintPage() {
                 role="tab"
                 aria-selected={inspectorTab === tab.id}
                 onClick={() => setInspectorTab(tab.id)}
-                className={"rounded-lg px-2 py-2 flex items-center justify-center gap-1.5 text-xs font-medium transition-snappy " + (inspectorTab === tab.id ? "bg-[rgba(156,28,38,.09)] text-[color:var(--brand)]" : "text-muted hover:bg-[color:var(--canvas)]")}
+                className={"rounded-lg px-2 py-2 flex items-center justify-center gap-1.5 text-xs font-medium transition-snappy " + (inspectorTab === tab.id ? "bg-[rgba(79,70,229,.09)] text-[color:var(--brand)]" : "text-muted hover:bg-[color:var(--canvas)]")}
               >
                 <Icon name={tab.icon} />
                 <span>{tab.label}</span>
@@ -1434,7 +1542,7 @@ export default function QuickPrintPage() {
                   <div className="label mb-1.5">{t("shape")}</div>
                   <div className="grid grid-cols-3 gap-1">
                     {(["square", "rounded", "circle"] as FrameShape[]).map((shape) => (
-                      <button key={shape} aria-pressed={selected.shape === shape} onClick={() => updateSelectedShape(shape)} className={"border rounded-lg py-2 text-[10px] capitalize " + (selected.shape === shape ? "border-[color:var(--brand)] text-[color:var(--brand)] bg-[rgba(156,28,38,.06)]" : "border-[color:var(--line)]")}>{t(shape)}</button>
+                      <button key={shape} aria-pressed={selected.shape === shape} onClick={() => updateSelectedShape(shape)} className={"border rounded-lg py-2 text-[10px] capitalize " + (selected.shape === shape ? "border-[color:var(--brand)] text-[color:var(--brand)] bg-[rgba(79,70,229,.06)]" : "border-[color:var(--line)]")}>{t(shape)}</button>
                     ))}
                   </div>
                 </div>
@@ -1510,7 +1618,7 @@ export default function QuickPrintPage() {
                       event.preventDefault();
                       reorderLayers(event.dataTransfer.getData("text/plain"), item.id);
                     }}
-                    className={"w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs cursor-grab active:cursor-grabbing " + (selectedIds.includes(item.id) || selectedId === item.id ? "bg-[rgba(156,28,38,.09)] text-[color:var(--brand)]" : "hover:bg-[color:var(--canvas)]")}
+                    className={"w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs cursor-grab active:cursor-grabbing " + (selectedIds.includes(item.id) || selectedId === item.id ? "bg-[rgba(79,70,229,.09)] text-[color:var(--brand)]" : "hover:bg-[color:var(--canvas)]")}
                     title={t("reorderLayers")}
                   >
                     <Icon name="grip" className="text-muted" />

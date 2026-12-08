@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Icon } from "../../lib/icons";
 import { format, storage, uid, type TransactionItem, type Service } from "../../lib/storage";
 import { useStorage } from "../../lib/storage-hooks";
@@ -28,6 +29,20 @@ export default function PriceDeskPage() {
   const total = useMemo(() => items.reduce((s, it) => s + it.price * it.qty, 0), [items]);
   const change = cashGiven - total;
   useValueFeedback(totalRef, total);
+
+  // Receives totals sent from the Print Queue (router state, processed once).
+  const location = useLocation();
+  const handledIncoming = useRef(false);
+  useEffect(() => {
+    if (handledIncoming.current) return;
+    handledIncoming.current = true;
+    const incoming = (location.state as { rekalunaAddItems?: TransactionItem[] } | null)?.rekalunaAddItems;
+    if (incoming?.length) {
+      setItems((current) => [...current, ...incoming]);
+      toast.push(t("queuePriceSent"), "success");
+      window.history.replaceState(null, "", location.pathname);
+    }
+  }, [location, toast, t]);
   const calculatorResult = useMemo(() => {
     if (!calculatorExpression.trim()) return { value: null as number | null, error: false };
     try {

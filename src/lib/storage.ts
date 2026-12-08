@@ -1,6 +1,8 @@
 // Centralized local storage layer for Rekaluna.
 // All persistence goes through here so nothing is scattered across the app.
 
+import type { Preset } from "./presets";
+
 export type ThemeMode = "light" | "dark" | "system";
 
 export interface PrintPrefs {
@@ -71,12 +73,31 @@ export interface AppSettings {
   photoSheet: PhotoSheetPrefs;
 }
 
+export interface PrinterProfile {
+  name: string;
+  /** Capabilities are user-declared; Rekaluna never assumes them. */
+  borderless: boolean;
+  duplex: boolean;
+  notes: string;
+}
+
+export interface PrinterProfile {
+  name: string;
+  /** Capabilities are declared by the shop owner; Rekaluna never assumes them. */
+  borderless: boolean;
+  duplex: boolean;
+  notes: string;
+}
+
 export interface AppData {
   settings: AppSettings;
   services: Service[];
   favorites: Favorite[];
   recents: RecentItem[];
   resources: ResourceLink[];
+  /** User-saved print presets (settings only, never files). */
+  presets: Preset[];
+  printer: PrinterProfile;
 }
 
 export interface ResourceLink {
@@ -92,14 +113,8 @@ const RESOURCE_CATALOG_VERSION_KEY = "rekaluna:resource-catalog:v2";
 
 const DEFAULT_QUICK_MONEY = [250, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
 
-const DEFAULT_SERVICES: Service[] = [
-  { id: "svc-bw", name: "Print Black & White", price: 500 },
-  { id: "svc-color", name: "Print Color", price: 1000 },
-  { id: "svc-copy-bw", name: "Photocopy Black & White", price: 250 },
-  { id: "svc-copy-color", name: "Photocopy Color", price: 500 },
-  { id: "svc-scan", name: "Scan", price: 500 },
-  { id: "svc-laminate", name: "Lamination", price: 3000 },
-];
+// Rekaluna never invents prices. The shop owner adds their own services in Price Desk.
+const DEFAULT_SERVICES: Service[] = [];
 
 const DEFAULT_RESOURCES: ResourceLink[] = [
   { id: "res-epson-download-printer-driver", name: "Epson Download Printer Driver", url: "https://www.epson.co.id/Support/Printers/sh/s1", category: "Driver" },
@@ -213,6 +228,8 @@ const DEFAULT_DATA: AppData = {
   favorites: DEFAULT_FAVORITES,
   recents: [],
   resources: DEFAULT_RESOURCES,
+  presets: [],
+  printer: { name: "", borderless: false, duplex: false, notes: "" },
 };
 
 function read(): AppData {
@@ -251,6 +268,15 @@ function read(): AppData {
       favorites: parsed.favorites ?? DEFAULT_FAVORITES,
       recents: parsed.recents ?? [],
       resources,
+      presets: Array.isArray(parsed.presets)
+        ? parsed.presets.filter((preset: Preset) => !!preset && typeof preset.id === "string")
+        : [],
+      printer: {
+        name: typeof parsed.printer?.name === "string" ? parsed.printer.name : "",
+        borderless: !!parsed.printer?.borderless,
+        duplex: !!parsed.printer?.duplex,
+        notes: typeof parsed.printer?.notes === "string" ? parsed.printer.notes : "",
+      },
     };
   } catch {
     return structuredClone(DEFAULT_DATA);
@@ -305,6 +331,8 @@ export const storage = {
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : DEFAULT_FAVORITES,
         recents: Array.isArray(parsed.recents) ? parsed.recents : [],
         resources: Array.isArray(parsed.resources) ? parsed.resources : DEFAULT_RESOURCES,
+        presets: Array.isArray(parsed.presets) ? parsed.presets : [],
+        printer: { ...DEFAULT_DATA.printer, ...(parsed.printer ?? {}) },
       });
       return true;
     } catch {

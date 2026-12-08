@@ -92,7 +92,7 @@ export function MoreSheet({
       <div className="pb-6">
         <div className="grid grid-cols-4 gap-2 mb-3">
           <ActionTile icon="gear" label={t("settings")} onClick={() => { onOpenModal("settings"); onClose(); }} />
-          <ActionTile icon="keyboard" label={t("shortcuts")} onClick={() => { onOpenModal("shortcuts"); onClose(); }} />
+          <ActionTile icon="keyboard" label={t("shortcuts")} onClick={() => go("/docs/pintas")} />
           <ActionTile icon="heart" label={t("support")} onClick={() => go("/support")} />
           <ActionTile icon="circle-info" label={t("about")} onClick={() => go("/about")} />
         </div>
@@ -100,8 +100,10 @@ export function MoreSheet({
         <div className="card overflow-hidden">
           <RowItem icon="house" label={t("workspace")} onClick={() => go("/")} />
           <RowItem icon="print" label={t("quickPrint")} onClick={() => go("/print")} />
+          <RowItem icon="layers" label={t("printQueue")} onClick={() => go("/queue")} />
           <RowItem icon="calculator" label={t("priceDesk")} onClick={() => go("/price")} />
-          <RowItem icon="folder" label={t("resourceCenter")} onClick={() => go("/resources")} last />
+          <RowItem icon="folder" label={t("resourceCenter")} onClick={() => go("/resources")} />
+          <RowItem icon="book" label={t("docs")} onClick={() => go("/docs")} last />
         </div>
       </div>
     </BottomSheet>

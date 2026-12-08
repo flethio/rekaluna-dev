@@ -2,7 +2,8 @@
 // share helpers. Uses the same millimeter layout as the live preview so every
 // export is pixel-consistent with what the operator sees on screen.
 
-import { clampBorder, fitPhoto, type FitMode, type MmRect, type SheetSize } from "./photoSheetLayout";
+import { clampBorder, fitPhoto, gridFor, computeSlots, sheetSize, shouldRotate, type FitMode, type MmRect, type SheetSize } from "./photoSheetLayout";
+import { paginate } from "./sheetSequence";
 
 export interface RenderPhoto {
   src: string;
@@ -34,6 +35,67 @@ export interface RenderOptions {
   cutLines: boolean;
   /** Target resolution; scaled down automatically for very large sheets. */
   dpi?: number;
+}
+
+export interface SheetPhotoInput {
+  src: string;
+  name: string;
+  /** Pixels for photos; PDF points when pdfPage is set. */
+  width: number;
+  height: number;
+  pdfPage?: number;
+}
+
+export interface SheetConfig {
+  paper: string;
+  orientation: "portrait" | "landscape";
+  perPage: number;
+  gap: number;
+  borderMm: number;
+  fit: FitMode;
+  cutLines: boolean;
+  autoRotate: boolean;
+  originalPdfSize: boolean;
+}
+
+const PT_TO_MM = 25.4 / 72;
+
+/** Build the page models for a photo-sheet job. Shared by the workspace and the print queue. */
+export function buildSheetPages(photos: SheetPhotoInput[], config: SheetConfig): PhotoSheetPage[] {
+  const size = sheetSize(config.paper, config.orientation);
+  const grid = gridFor(config.perPage, size.widthMm, size.heightMm);
+  const layout = computeSlots(size, grid.cols, grid.rows, config.gap);
+  const sheets = paginate(photos, config.perPage);
+  return sheets.map((sheet) => {
+    if ("pdf" in sheet) {
+      const pdf = sheet.pdf;
+      return {
+        kind: "pdf" as const,
+        widthMm: config.originalPdfSize ? pdf.width * PT_TO_MM : size.widthMm,
+        heightMm: config.originalPdfSize ? pdf.height * PT_TO_MM : size.heightMm,
+        cells: [],
+        pdf: { src: pdf.src, name: pdf.name, width: pdf.width, height: pdf.height },
+        pdfMarginMm: config.originalPdfSize ? 0 : 5,
+      };
+    }
+    return {
+      kind: "photos" as const,
+      widthMm: size.widthMm,
+      heightMm: size.heightMm,
+      cells: layout.slots.map((rect, index) => {
+        const photo = sheet.photos[index];
+        return {
+          rect,
+          photo: photo
+            ? { src: photo.src, name: photo.name, width: photo.width, height: photo.height }
+            : undefined,
+          rotate: photo
+            ? shouldRotate(photo, layout.cellWidth, layout.cellHeight, config.autoRotate)
+            : false,
+        };
+      }),
+    };
+  });
 }
 
 const MAX_CANVAS_PX = 24_000_000; // stay under iOS canvas limits even for A3

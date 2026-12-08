@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import type { ComponentProps } from "react";
 import {
   faHouse,
   faPrint,
@@ -62,6 +63,8 @@ import {
   faShareNodes,
   faScissors,
   faTerminal,
+  faLayerGroup,
+  faBookOpen,
 } from "@fortawesome/free-solid-svg-icons";
 import { faBookmark, faClock } from "@fortawesome/free-regular-svg-icons";
 
@@ -137,6 +140,10 @@ const iconMap: Record<string, IconDefinition> = {
   share: faShareNodes,
   resource: faFolderOpen,
   terminal: faTerminal,
+  layers: faLayerGroup,
+  queue: faLayerGroup,
+  book: faBookOpen,
+  docs: faBookOpen,
   support: faHeart,
   about: faCircleInfo,
   money: faCoins,
@@ -147,11 +154,13 @@ export function Icon({
   className,
   size,
   fixedWidth = true,
+  style,
 }: {
   name: string;
   className?: string;
   size?: "2xs" | "xs" | "sm" | "lg" | "xl" | "2xl";
   fixedWidth?: boolean;
+  style?: ComponentProps<typeof FontAwesomeIcon>["style"];
 }) {
   const def = iconMap[name] ?? faCircleQuestion;
   return (
@@ -160,6 +169,7 @@ export function Icon({
       className={className}
       size={size}
       fixedWidth={fixedWidth}
+      style={style}
       aria-hidden="true"
     />
   );

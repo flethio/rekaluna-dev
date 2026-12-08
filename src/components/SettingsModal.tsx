@@ -92,6 +92,50 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
           </Row>
         </Section>
 
+        <Section title={t("printer")}>
+          <Row label={t("printerName")}>
+            <input
+              className="input"
+              placeholder="e.g. Epson L3210"
+              value={data.printer.name}
+              onChange={(event) =>
+                update((d) => ({ ...d, printer: { ...d.printer, name: event.target.value } }))
+              }
+            />
+          </Row>
+          <p className="text-xs text-muted">{t("printerNameHint")}</p>
+          <label className="flex items-center gap-2 text-sm mt-3">
+            <input
+              type="checkbox"
+              checked={data.printer.borderless}
+              onChange={(event) =>
+                update((d) => ({ ...d, printer: { ...d.printer, borderless: event.target.checked } }))
+              }
+            />
+            {t("printerBorderless")}
+          </label>
+          <label className="flex items-center gap-2 text-sm mt-2">
+            <input
+              type="checkbox"
+              checked={data.printer.duplex}
+              onChange={(event) =>
+                update((d) => ({ ...d, printer: { ...d.printer, duplex: event.target.checked } }))
+              }
+            />
+            {t("printerDuplex")}
+          </label>
+          <Row label={t("printerNotes")}>
+            <input
+              className="input"
+              value={data.printer.notes}
+              onChange={(event) =>
+                update((d) => ({ ...d, printer: { ...d.printer, notes: event.target.value } }))
+              }
+            />
+          </Row>
+          <p className="text-xs text-muted mt-2">{t("printerHint")}</p>
+        </Section>
+
         <Section title={t("supportSection")}>
           <Row label={t("quickMoney")}>
             <div className="w-full">
@@ -173,8 +217,12 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
             <span className="kbd whitespace-nowrap">Ctrl K</span><span>{t("shortcutSearch")}</span>
             <span className="kbd whitespace-nowrap">Ctrl V</span><span>{t("shortcutPaste")}</span>
             <span className="kbd whitespace-nowrap">Ctrl P</span><span>{t("shortcutPrint")}</span>
+            <span className="kbd whitespace-nowrap">Ctrl S</span><span>{t("shortcutSave")}</span>
+            <span className="kbd whitespace-nowrap">Ctrl Z</span><span>{t("shortcutUndo")}</span>
+            <span className="kbd whitespace-nowrap">Ctrl ⇧ Z</span><span>{t("shortcutRedo")}</span>
             <span className="kbd whitespace-nowrap">ESC</span><span>{t("shortcutClose")}</span>
           </div>
+          <p className="text-xs text-muted">{t("shortcutMore")}</p>
         </Section>
       </div>
     </Modal>
