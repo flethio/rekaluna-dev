@@ -12,12 +12,13 @@ Quick Print is a free-form sheet composer: place images, screenshots, and PDF pa
 
 ## Editing
 
-- Drag objects to move. Arrow keys nudge by 1 mm; hold **Shift** for 10 mm; hold the precision toggle for 0.1 mm.
-- Select one object to edit exact size and position in the **Properties** panel.
+- Drag objects to move. Arrow keys nudge by 1 mm; hold **Shift** for 10 mm; hold **Alt** (or the **Precise** chip on the canvas) for 0.1 mm.
+- Select one object to edit exact size, position, and rotation in the **Object** panel (a bottom sheet on phones).
 - **Crop mode** zooms and pans an image inside its box (cover fit).
 - **Cover / Contain** — fill the box and crop edges, or fit the whole image inside.
-- **Duplicate**, **Rotate 90°**, **Center on page**, **Bring to front / Send to back** in the selection toolbar.
-- Drag the layer list in the **Layers** tab to reorder stacking.
+- **Duplicate**, **Rotate 90°**, **Center on page**, **Bring to front / Send to back** and **Delete** live in the selection bar that appears when something is selected.
+- Reorder stacking by dragging the layer list in the **Layers** tab, or use the up/down arrows there (works on touch too).
+- Zoom with the floating control — **Fit** shows the whole sheet, **100%** is true print size; `Ctrl` + mouse wheel zooms too.
 - Right-click an object for a quick menu (duplicate, rotate, delete).
 
 ## Page setup
@@ -51,12 +52,13 @@ Quick Print adalah penyusun lembar bebas: letakkan gambar, tangkapan layar, dan 
 
 ## Mengedit
 
-- Seret objek untuk memindah. Tombol panah menggeser 1 mm; tahan **Shift** untuk 10 mm; aktifkan mode presisi untuk 0,1 mm.
-- Pilih satu objek untuk mengedit ukuran dan posisi pasti di panel **Properti**.
+- Seret objek untuk memindah. Tombol panah menggeser 1 mm; tahan **Shift** untuk 10 mm; tahan **Alt** (atau chip **Presisi** di kanvas) untuk 0,1 mm.
+- Pilih satu objek untuk mengedit ukuran, posisi, dan rotasi pasti di panel **Objek** (bottom sheet di ponsel).
 - **Mode potong** memperbesar dan menggeser gambar di dalam kotaknya (fit cover).
 - **Cover / Contain** — isi kotak dengan tepi terpotong, atau muatkan seluruh gambar.
-- **Duplikat**, **Putar 90°**, **Pusatkan di halaman**, **Ke paling depan / belakang** di bilah seleksi.
-- Seret daftar layer di tab **Layer** untuk mengubah urutan.
+- **Duplikat**, **Putar 90°**, **Pusatkan di halaman**, **Ke paling depan / belakang**, dan **Hapus** ada di bilah seleksi yang muncul saat ada yang terpilih.
+- Susun ulang dengan menyeret daftar layer di tab **Layer**, atau pakai panah naik/turun di sana (bisa di sentuh).
+- Perbesar dengan kontrol mengambang — **Fit** menampilkan seluruh lembar, **100%** adalah ukuran cetak sebenarnya; `Ctrl` + roda tetikus juga bisa.
 - Klik kanan objek untuk menu cepat (duplikat, putar, hapus).
 
 ## Pengaturan halaman

@@ -22,6 +22,7 @@ Every keyboard shortcut that actually exists in Rekaluna today.
 | `Delete` | Remove selected object(s) |
 | Arrow keys | Move selection by 1 mm |
 | `Shift` + Arrow keys | Move selection by 10 mm |
+| `Alt` + Arrow keys | Move selection by 0.1 mm (precision) |
 
 ## Photo Sheet
 
@@ -62,6 +63,7 @@ Semua pintasan keyboard yang benar-benar ada di Rekaluna saat ini.
 | `Delete` | Hapus objek terpilih |
 | Tombol panah | Pindahkan seleksi 1 mm |
 | `Shift` + tombol panah | Pindahkan seleksi 10 mm |
+| `Alt` + tombol panah | Pindahkan seleksi 0,1 mm (presisi) |
 
 ## Photo Sheet
 
