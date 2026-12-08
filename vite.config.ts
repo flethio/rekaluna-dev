@@ -15,7 +15,7 @@ export default defineConfig({
         name: "Rekaluna",
         short_name: "Rekaluna",
         description: "The everyday workspace for print professionals.",
-        theme_color: "#4F46E5",
+        theme_color: "#9C1C26",
         background_color: "#F6F7F8",
         display: "standalone",
         start_url: "/",

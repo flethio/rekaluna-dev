@@ -35,7 +35,7 @@ function NavItem({ to, label, icon, badge, end, onClick }: {
         clsx(
           "flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-snappy",
           isActive
-            ? "bg-[rgba(79,70,229,0.08)] text-[color:var(--brand)] font-semibold"
+            ? "bg-[rgba(156,28,38,0.08)] text-[color:var(--brand)] font-semibold"
             : "hover:bg-[rgba(26,26,27,0.04)]"
         )
       }

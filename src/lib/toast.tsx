@@ -80,13 +80,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     ? "rgba(22,163,74,0.1)"
                     : t.kind === "error"
                     ? "rgba(180,35,24,0.1)"
-                    : "rgba(79,70,229,0.1)",
+                    : "rgba(156,28,38,0.1)",
                 color:
                   t.kind === "success"
                     ? "#16a34a"
                     : t.kind === "error"
                     ? "#b42318"
-                    : "#4F46E5",
+                    : "#9C1C26",
               }}
             >
               <Icon name={t.kind === "success" ? "circle-check" : t.kind === "error" ? "circle-exclamation" : "circle-info"} size="xs" />

@@ -6,17 +6,17 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#4F46E5",
-          50: "#EEF2FF",
-          100: "#E0E7FF",
-          200: "#C7D2FE",
-          300: "#A5B4FC",
-          400: "#818CF8",
-          500: "#6366F1",
-          600: "#4F46E5",
-          700: "#4338CA",
-          800: "#3730A3",
-          900: "#312E81",
+          DEFAULT: "#9C1C26",
+          50: "#FBEBEC",
+          100: "#F4CCD0",
+          200: "#E69AA1",
+          300: "#D66672",
+          400: "#C23B4A",
+          500: "#9C1C26",
+          600: "#831720",
+          700: "#661219",
+          800: "#4A0D12",
+          900: "#2E080B",
         },
         surface: "#FFFFFF",
         canvas: "#F6F7F8",
@@ -48,7 +48,7 @@ export default {
       boxShadow: {
         soft: "0 1px 2px rgba(26,26,27,0.04), 0 2px 8px rgba(26,26,27,0.04)",
         pop: "0 8px 24px rgba(26,26,27,0.10)",
-        ring: "0 0 0 3px rgba(79,70,229,0.18)",
+        ring: "0 0 0 3px rgba(156,28,38,0.18)",
       },
       borderRadius: {
         xl: "12px",

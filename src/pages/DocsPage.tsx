@@ -87,7 +87,7 @@ export default function DocsPage() {
                 to="/docs"
                 className={
                   "flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-snappy "
-                  + (!active ? "bg-[rgba(79,70,229,0.08)] text-[color:var(--brand)] font-semibold" : "hover:bg-[color:var(--canvas)]")
+                  + (!active ? "bg-[rgba(156,28,38,0.08)] text-[color:var(--brand)] font-semibold" : "hover:bg-[color:var(--canvas)]")
                 }
               >
                 <Icon name="book" /> {t("docsHome")}
@@ -103,7 +103,7 @@ export default function DocsPage() {
                           className={
                             "block rounded-lg px-2.5 py-2 text-sm transition-snappy "
                             + (active?.slug === item.slug
-                              ? "bg-[rgba(79,70,229,0.08)] text-[color:var(--brand)] font-semibold"
+                              ? "bg-[rgba(156,28,38,0.08)] text-[color:var(--brand)] font-semibold"
                               : "hover:bg-[color:var(--canvas)]")
                           }
                         >
