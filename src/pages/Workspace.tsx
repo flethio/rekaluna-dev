@@ -16,6 +16,7 @@ function greetingKey() {
 
 const QUICK = [
   { to: "/print", label: "quickPrint", icon: "print", desc: "quickPrintDesc" },
+  { to: "/print?tool=photo-sheet", label: "photoSheet", icon: "image", desc: "photoSheetHint" },
   { to: "/price", label: "priceDesk", icon: "calculator", desc: "priceDeskDesc" },
   { to: "/resources", label: "resources", icon: "folder", desc: "resourcesDesc" },
   { to: "/support", label: "support", icon: "heart", desc: "supportDesc" },
@@ -81,7 +82,7 @@ export default function WorkspacePage() {
         <div className="flex items-center justify-between mb-2">
           <h2 className="label">{t("quickActions")}</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
           {QUICK.map((q) => (
             <div key={q.to} className="card interactive-card relative overflow-hidden hover:shadow-soft transition-snappy group motion-enter">
               <button

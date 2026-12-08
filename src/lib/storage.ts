@@ -45,17 +45,23 @@ export interface RecentItem {
   createdAt: number;
 }
 
-export type PhotoSheetPaper = "A4" | "A3" | "A5" | "Letter" | "Legal" | "4x6" | "5x7" | "6x8" | "8x10";
+export type PhotoSheetPaper =
+  | "A3" | "A4" | "A5"
+  | "Letter" | "Legal"
+  | "2R" | "3R" | "4R" | "5R" | "6R" | "8R" | "10R" | "11R" | "12R";
 
 export interface PhotoSheetPrefs {
   paper: PhotoSheetPaper;
   orientation: "portrait" | "landscape";
-  perPage: 2 | 4 | 6 | 9 | 16;
+  /** Photos placed on each sheet (1-30). */
+  perPage: number;
+  /** Gap between photos in millimeters. */
   gap: number;
+  /** Thin white border around every photo, in millimeters. */
+  borderMm: 0 | 2 | 4;
   fit: "fit" | "crop";
   cutLines: boolean;
   autoRotate: boolean;
-  advancedMode: boolean;
 }
 
 export interface AppSettings {
@@ -156,12 +162,50 @@ const DEFAULT_SETTINGS: AppSettings = {
     orientation: "portrait",
     perPage: 4,
     gap: 3,
+    borderMm: 0,
     fit: "fit",
     cutLines: true,
     autoRotate: false,
-    advancedMode: false,
   },
 };
+
+// Older builds stored photo papers as "4x6" style keys and a fixed per-page
+// set. Migrate and clamp so saved data keeps working.
+const LEGACY_PHOTO_SHEET_PAPER: Record<string, PhotoSheetPaper> = {
+  "4x6": "4R",
+  "5x7": "5R",
+  "6x8": "6R",
+  "8x10": "8R",
+};
+const PHOTO_SHEET_PAPERS = new Set<string>([
+  "A3", "A4", "A5", "Letter", "Legal",
+  "2R", "3R", "4R", "5R", "6R", "8R", "10R", "11R", "12R",
+]);
+
+function normalizePhotoSheetPrefs(raw: Partial<PhotoSheetPrefs> | undefined): PhotoSheetPrefs {
+  const defaults = DEFAULT_SETTINGS.photoSheet;
+  const legacyPaper = raw?.paper as string | undefined;
+  const paper = legacyPaper && PHOTO_SHEET_PAPERS.has(legacyPaper)
+    ? (legacyPaper as PhotoSheetPaper)
+    : (LEGACY_PHOTO_SHEET_PAPER[legacyPaper ?? ""] ?? defaults.paper);
+  const perPage = Number.isFinite(raw?.perPage)
+    ? Math.max(1, Math.min(30, Math.round(raw?.perPage as number)))
+    : defaults.perPage;
+  const gap = Number.isFinite(raw?.gap)
+    ? Math.max(0, Math.min(20, raw?.gap as number))
+    : defaults.gap;
+  const borderMm = raw?.borderMm === 2 || raw?.borderMm === 4 ? raw.borderMm : 0;
+  return {
+    paper,
+    orientation: raw?.orientation === "landscape" ? "landscape" : "portrait",
+    perPage,
+    gap,
+    borderMm,
+    fit: raw?.fit === "crop" ? "crop" : "fit",
+    cutLines: typeof raw?.cutLines === "boolean" ? raw.cutLines : defaults.cutLines,
+    autoRotate: typeof raw?.autoRotate === "boolean" ? raw.autoRotate : defaults.autoRotate,
+  };
+}
 
 const DEFAULT_DATA: AppData = {
   settings: DEFAULT_SETTINGS,
@@ -201,7 +245,7 @@ function read(): AppData {
         ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}),
         print: { ...DEFAULT_SETTINGS.print, ...(parsed.settings?.print ?? {}) },
         quickMoney: parsed.settings?.quickMoney ?? DEFAULT_SETTINGS.quickMoney,
-        photoSheet: { ...DEFAULT_SETTINGS.photoSheet, ...(parsed.settings?.photoSheet ?? {}) },
+        photoSheet: normalizePhotoSheetPrefs(parsed.settings?.photoSheet),
       },
       services: parsed.services && parsed.services.length ? parsed.services : DEFAULT_SERVICES,
       favorites: parsed.favorites ?? DEFAULT_FAVORITES,
@@ -254,7 +298,8 @@ export const storage = {
         settings: {
           ...DEFAULT_SETTINGS, ...parsed.settings,
           print: { ...DEFAULT_SETTINGS.print, ...(parsed.settings?.print ?? {}) },
-          photoSheet: { ...DEFAULT_SETTINGS.photoSheet, ...(parsed.settings?.photoSheet ?? {}) },
+          quickMoney: Array.isArray(parsed.settings?.quickMoney) ? parsed.settings.quickMoney : DEFAULT_SETTINGS.quickMoney,
+          photoSheet: normalizePhotoSheetPrefs(parsed.settings?.photoSheet),
         },
         services: Array.isArray(parsed.services) ? parsed.services : DEFAULT_SERVICES,
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : DEFAULT_FAVORITES,

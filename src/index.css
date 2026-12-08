@@ -187,6 +187,26 @@ hr.sep {
   backdrop-filter: blur(2px);
 }
 
+/* Photo Sheet workspace: the tool runs with an indigo accent scoped to its
+   own surface, while the rest of Rekaluna keeps the deep red identity. */
+.ps-workspace {
+  --brand: #4F46E5;
+  --ps-accent: #4F46E5;
+  --ps-accent-soft: rgba(79, 70, 229, 0.09);
+}
+.ps-workspace .input:focus {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+.ps-workspace :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.28);
+}
+.ps-workspace .money-btn:hover,
+.ps-workspace .money-btn:active {
+  border-color: color-mix(in srgb, var(--ps-accent) 50%, var(--line));
+  color: var(--ps-accent);
+}
+
 /* Bottom sheet on mobile */
 .sheet {
   background: var(--surface);

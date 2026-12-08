@@ -92,23 +92,6 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
           </Row>
         </Section>
 
-        <Section title={t("photoSheet")}>
-          <Row label={t("advancedMode")}>
-            <label className="flex w-full items-start gap-3 rounded-xl border p-3 cursor-pointer transition-snappy hover:bg-[color:var(--canvas)]" style={{ borderColor: "var(--line)", background: s.photoSheet.advancedMode ? "color-mix(in srgb, var(--brand) 5%, var(--surface))" : "var(--surface)" }}>
-              <input
-                type="checkbox"
-                checked={s.photoSheet.advancedMode}
-                onChange={(event) => update((d) => ({ ...d, settings: { ...d.settings, photoSheet: { ...d.settings.photoSheet, advancedMode: event.target.checked } } }))}
-                className="mt-0.5"
-              />
-              <span className="min-w-0">
-                <span className="block text-sm font-medium">{t("advancedMode")}</span>
-                <span className="block text-xs text-muted mt-0.5 leading-relaxed">{t("advancedModeHint")}</span>
-              </span>
-            </label>
-          </Row>
-        </Section>
-
         <Section title={t("supportSection")}>
           <Row label={t("quickMoney")}>
             <div className="w-full">
