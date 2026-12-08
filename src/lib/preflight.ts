@@ -22,6 +22,7 @@ export interface PreflightObjectLike {
   width: number;
   height: number;
   cropScale: number;
+  fit?: "cover" | "contain";
 }
 
 export interface PreflightPhotoLike {
@@ -85,7 +86,7 @@ export function quickPrintPreflight(
       item.naturalHeight,
       item.width,
       item.height,
-      "cover",
+      item.fit === "contain" ? "contain" : "cover",
       item.cropScale,
     );
     if (ppi < SOFT_PPI) soft.push(`${item.name} (${Math.round(ppi)} PPI)`);
