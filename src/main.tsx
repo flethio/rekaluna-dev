@@ -16,6 +16,7 @@ import PageLoading from "./components/PageLoading";
 import {
   WorkspacePage,
   QuickPrintPage,
+  EditorPage,
   PriceDeskPage,
   ResourcesPage,
   SupportPage,
@@ -86,6 +87,7 @@ function App() {
             <Routes>
               <Route path="/" element={<WorkspacePage />} />
               <Route path="/print" element={<QuickPrintPage />} />
+              <Route path="/editor/*" element={<EditorPage />} />
               <Route path="/price" element={<PriceDeskPage />} />
               <Route path="/resources" element={<ResourcesPage />} />
               <Route path="/support" element={<SupportPage />} />

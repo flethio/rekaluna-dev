@@ -27,13 +27,14 @@ center for drivers and PDF tools.
 - Arrange multiple images on one sheet, drag them into place, snap-align, and print - no upload.
 - Tap quick money buttons, tweak quantities, and answer "How much?" in seconds.
 - Pin your favorite tools and resources. Everything is stored on your device.
-- Works offline. Install it as a PWA. No account. No server. No tracking.
+- Works offline after the PWA and local assets are available. No account, app backend, or tracking. Optional background removal downloads its model once on first use.
 
 ## Sections
 
 - **Workspace** - greeting, quick actions, favorites, recent activity.
 - **Quick Print** - a focused print canvas with direct actions for adding photos, inserting a frame, or opening **Photo Sheet** for automatic multi-page grids. The old toolbox tabs are removed: multi-photo grid presets live in Photo Sheet, while frame shape is changed contextually in the Position inspector after selecting a frame. The canvas keeps drag-to-select, resize handles, free rotation, zoom, snap guides, millimeter positioning, crop/pan, layer ordering, and right-click actions. Print the current canvas at physical paper dimensions or use Photo Sheet for batches, page previews, and drag-to-reorder. Enable **Advanced photo layout** in Settings for precise spacing and automatic rotation. Use Actual size / 100% in the browser print dialog, or choose Save as PDF.
   Photo Sheet also accepts PDFs after the PWA finishes caching. Choose individual pages, then reorder them alongside photos. Each PDF page occupies its own sheet without cropping; photo grids resume afterward. Original-size mode requests the PDF page’s physical paper size. Select Actual size / 100% in the print dialog; mixed paper sizes depend on the browser and printer. Pages are rendered locally as print-resolution images (not searchable text); no source files or rendered pages are uploaded or stored in localStorage.
+- **Print Editor** - a local-first multi-page design editor at `/editor`; selected Quick Print images open in an A4 design. Designs and embedded assets stay in browser IndexedDB, and **Share** downloads a self-contained `.opentempl` file. Background removal can download its model from Hugging Face the first time that feature is used; the photo stays in the browser. See [`docs/print-editor.md`](./docs/print-editor.md).
 - **Price Desk** - large money buttons, service chips, live totals, cash/change
   mode, undo/duplicate/clear, custom items.
 - **Resource Center** - drivers, PDF tools, image tools, and utilities. Add your own.
@@ -110,11 +111,15 @@ npm run dev      # start dev server
 npm run build    # production build -> dist/
 npm run preview  # preview the production build
 npm run lint     # oxlint
+npm run test:editor # editor document/render model tests
+npm run test:orientation
+npm run test:photo-sheet
 ```
 
 ### Stack
 
 - [Vite](https://vitejs.dev/) + [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- Print Editor: local Yjs/IndexedDB document storage and shared SVG rendering; see [`docs/print-editor.md`](./docs/print-editor.md) for export and browser-print limitations.
 - [Tailwind CSS](https://tailwindcss.com/)
 - [React Router](https://reactrouter.com/)
 - [Font Awesome](https://fontawesome.com/)
@@ -128,6 +133,7 @@ src/
   components/        AppShell, modals, sheets
   features/
     quickprint/      Quick Print page
+    editor/          Local print-design editor, document model, renderers and exporters
     pricedesk/       Price Desk page
   lib/
     i18n.tsx         English / Indonesian locale provider
@@ -144,10 +150,14 @@ src/
 
 ## Privacy
 
-Rekaluna does not collect analytics, track users, or send any data anywhere.
-Images you print never leave your browser. All preferences, services, favorites,
-and history stay in your browser's `localStorage`. Use **Settings → Export data**
-to back up or move between machines.
+Rekaluna does not collect analytics or track users. Preferences, services,
+favorites, and history stay in `localStorage`; Print Editor designs and their
+embedded image bytes use this browser's IndexedDB. Images are processed in the
+browser. The editor's optional background-removal feature downloads a model from
+Hugging Face on first use, but does not upload the photo. Use **Settings → Export
+data** for app data and export an `.opentempl` file from the editor for a
+portable design copy. Editor print/export limits and data handling are documented
+in [`docs/print-editor.md`](./docs/print-editor.md).
 
 ## Contributing
 

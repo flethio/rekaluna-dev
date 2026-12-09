@@ -4,7 +4,7 @@ export type Locale = "en" | "id";
 
 const messages = {
   en: {
-    workspace: "Workspace", quickPrint: "Quick Print", priceDesk: "Price Desk",
+    workspace: "Workspace", quickPrint: "Quick Print", editor: "Print Editor", priceDesk: "Price Desk",
     resources: "Resources", support: "Support", about: "About", navigate: "Navigate",
     quick: "Quick", searchCommands: "Search commands", settings: "Settings",
     printWorkspace: "Print workspace", localFirst: "Local-first · Offline ready · No account",
@@ -53,7 +53,7 @@ const messages = {
     unsupportedFile: "Choose an image file to continue.", loading: "Loading image…", pageLoading: "Loading page...",
     morning: "Good morning.", afternoon: "Good afternoon.", evening: "Good evening.", welcomeBack: "Welcome back.",
     workspaceTagline: "One workspace. Every essential tool. Zero friction.", localOnly: "Local-only · nothing leaves this device",
-    quickActions: "Quick actions", navigation: "Navigation", appGroup: "App", quickActionsGroup: "Quick Actions", resourcesGroup: "Resources", favoritesGroup: "Favorites", commandPalette: "Command palette", goWorkspace: "Go to Workspace", openQuickPrint: "Open Quick Print", openPriceDesk: "Open Price Desk", openResourceCenter: "Open Resource Center", openSupportDonate: "Open Support / Donate", aboutRekalunaCommand: "About Rekaluna", openSettings: "Open Settings", triggerPrintCommand: "Print current sheet (Ctrl+P)", pasteImageCommand: "Paste image to Quick Print", noMatchesTry: "No matches. Try print, price, or epson.", runCommand: "run", openCommand: "open", quickPrintDesc: "Paste, preview, print.", priceDeskDesc: "Answer How much? fast.", resourcesDesc: "Drivers and tools.", supportDesc: "Donate and say thanks.", favorite: "Favorite", unfavorite: "Unfavorite", favorites: "Favorites",
+    quickActions: "Quick actions", navigation: "Navigation", appGroup: "App", quickActionsGroup: "Quick Actions", resourcesGroup: "Resources", favoritesGroup: "Favorites", commandPalette: "Command palette", goWorkspace: "Go to Workspace", openQuickPrint: "Open Quick Print", openEditor: "Open Print Editor", editInEditor: "Edit in Print Editor", openPriceDesk: "Open Price Desk", openResourceCenter: "Open Resource Center", openSupportDonate: "Open Support / Donate", aboutRekalunaCommand: "About Rekaluna", openSettings: "Open Settings", triggerPrintCommand: "Print current sheet (Ctrl+P)", pasteImageCommand: "Paste image to Quick Print", noMatchesTry: "No matches. Try print, price, or epson.", runCommand: "run", openCommand: "open", quickPrintDesc: "Paste, preview, print.", editorDesc: "Design print-ready pages locally.", priceDeskDesc: "Answer How much? fast.", resourcesDesc: "Drivers and tools.", supportDesc: "Donate and say thanks.", favorite: "Favorite", unfavorite: "Unfavorite", favorites: "Favorites",
     pinDaily: "Pin tools you use daily", noFavorites: "Star a quick action to pin it here. Fewer clicks every morning.",
     recent: "Recent", nothingRecent: "Nothing here yet. Open a tool, print something, or calculate a price - your recent actions show up here.",
     keyboardFirst: "Keyboard first", commandSearch: "Command search", pasteIntoPrint: "Paste into Quick Print", closePanels: "Close panels",
@@ -130,7 +130,7 @@ const messages = {
   
   },
   id: {
-    workspace: "Ruang kerja", quickPrint: "Cetak cepat", priceDesk: "Daftar harga",
+    workspace: "Ruang kerja", quickPrint: "Cetak cepat", editor: "Editor Cetak", priceDesk: "Daftar harga",
     resources: "Sumber daya", support: "Dukungan", about: "Tentang", navigate: "Navigasi",
     quick: "Akses cepat", searchCommands: "Cari perintah", settings: "Pengaturan",
     printWorkspace: "Ruang kerja percetakan", localFirst: "Lokal · Siap offline · Tanpa akun",
@@ -179,7 +179,7 @@ const messages = {
     unsupportedFile: "Pilih berkas gambar untuk melanjutkan.", loading: "Memuat gambar…", pageLoading: "Memuat halaman...",
     morning: "Selamat pagi.", afternoon: "Selamat siang.", evening: "Selamat sore.", welcomeBack: "Selamat datang kembali.",
     workspaceTagline: "Satu ruang kerja. Semua alat penting. Tanpa hambatan.", localOnly: "Hanya lokal · data tidak keluar dari perangkat",
-    quickActions: "Aksi cepat", navigation: "Navigasi", appGroup: "Aplikasi", quickActionsGroup: "Aksi Cepat", resourcesGroup: "Sumber Daya", favoritesGroup: "Favorit", commandPalette: "Palet perintah", goWorkspace: "Buka Ruang Kerja", openQuickPrint: "Buka Cetak Cepat", openPriceDesk: "Buka Daftar Harga", openResourceCenter: "Buka Pusat Sumber Daya", openSupportDonate: "Buka Dukungan / Donasi", aboutRekalunaCommand: "Tentang Rekaluna", openSettings: "Buka Pengaturan", triggerPrintCommand: "Cetak lembar saat ini (Ctrl+P)", pasteImageCommand: "Tempel gambar ke Cetak Cepat", noMatchesTry: "Tidak ada hasil. Coba print, price, atau epson.", runCommand: "jalankan", openCommand: "buka", quickPrintDesc: "Tempel, lihat pratinjau, lalu cetak.", priceDeskDesc: "Hitung harga dengan cepat.", resourcesDesc: "Driver dan berbagai alat.", supportDesc: "Donasi dan beri dukungan.", favorite: "Tambahkan favorit", unfavorite: "Hapus dari favorit", favorites: "Favorit",
+    quickActions: "Aksi cepat", navigation: "Navigasi", appGroup: "Aplikasi", quickActionsGroup: "Aksi Cepat", resourcesGroup: "Sumber Daya", favoritesGroup: "Favorit", commandPalette: "Palet perintah", goWorkspace: "Buka Ruang Kerja", openQuickPrint: "Buka Cetak Cepat", openEditor: "Buka Editor Cetak", editInEditor: "Edit di Editor Cetak", openPriceDesk: "Buka Daftar Harga", openResourceCenter: "Buka Pusat Sumber Daya", openSupportDonate: "Buka Dukungan / Donasi", aboutRekalunaCommand: "Tentang Rekaluna", openSettings: "Buka Pengaturan", triggerPrintCommand: "Cetak lembar saat ini (Ctrl+P)", pasteImageCommand: "Tempel gambar ke Cetak Cepat", noMatchesTry: "Tidak ada hasil. Coba print, price, atau epson.", runCommand: "jalankan", openCommand: "buka", quickPrintDesc: "Tempel, lihat pratinjau, lalu cetak.", editorDesc: "Rancang halaman siap cetak secara lokal.", priceDeskDesc: "Hitung harga dengan cepat.", resourcesDesc: "Driver dan berbagai alat.", supportDesc: "Donasi dan beri dukungan.", favorite: "Tambahkan favorit", unfavorite: "Hapus dari favorit", favorites: "Favorit",
     pinDaily: "Sematkan alat yang sering digunakan", noFavorites: "Tandai aksi cepat untuk menyematkannya di sini. Lebih sedikit klik setiap hari.",
     recent: "Terbaru", nothingRecent: "Belum ada aktivitas. Buka alat, cetak sesuatu, atau hitung harga untuk melihat aktivitas terakhirmu di sini.",
     keyboardFirst: "Utamakan keyboard", commandSearch: "Pencarian perintah", pasteIntoPrint: "Tempel ke Cetak Cepat", closePanels: "Tutup panel",

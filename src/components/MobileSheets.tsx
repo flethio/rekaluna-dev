@@ -100,6 +100,7 @@ export function MoreSheet({
         <div className="card overflow-hidden">
           <RowItem icon="house" label={t("workspace")} onClick={() => go("/")} />
           <RowItem icon="print" label={t("quickPrint")} onClick={() => go("/print")} />
+          <RowItem icon="edit" label={t("editor")} onClick={() => go("/editor")} />
           <RowItem icon="calculator" label={t("priceDesk")} onClick={() => go("/price")} />
           <RowItem icon="folder" label={t("resourceCenter")} onClick={() => go("/resources")} last />
         </div>

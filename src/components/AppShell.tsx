@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 const NAV = [
   { to: "/", label: "workspace", icon: "house" },
   { to: "/print", label: "quickPrint", icon: "print" },
+  { to: "/editor", label: "editor", icon: "edit" },
   { to: "/price", label: "priceDesk", icon: "calculator" },
   { to: "/resources", label: "resources", icon: "folder" },
   { to: "/support", label: "support", icon: "heart" },
@@ -36,6 +37,10 @@ export function AppShell({
     nav("/print");
   };
   const primaryActionLabel = onQuickPrintPage ? t("printSheet") : t("quickPrint");
+
+  if (loc.pathname === "/editor" || loc.pathname.startsWith("/editor/")) {
+    return <div className="editor-app-frame">{children}</div>;
+  }
 
   return (
     <div className="min-h-full flex flex-col">

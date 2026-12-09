@@ -15,6 +15,7 @@ function greetingKey() {
 }
 
 const QUICK = [
+  { to: "/editor", label: "editor", icon: "edit", desc: "editorDesc" },
   { to: "/print", label: "quickPrint", icon: "print", desc: "quickPrintDesc" },
   { to: "/price", label: "priceDesk", icon: "calculator", desc: "priceDeskDesc" },
   { to: "/resources", label: "resources", icon: "folder", desc: "resourcesDesc" },

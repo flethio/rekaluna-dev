@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { Icon } from "../../lib/icons";
 import { useStorage } from "../../lib/storage-hooks";
@@ -6,6 +7,7 @@ import { storage, uid } from "../../lib/storage";
 import { useI18n } from "../../lib/i18n";
 import PhotoSheetBuilder from "./PhotoSheetBuilder";
 import { usePageMotion, usePanelMotion } from "../../lib/motion";
+import { queueEditorTransfer } from "../editor/io/transfer";
 
 type PaperSize = "A4" | "F4" | "Letter" | "Legal";
 type Orientation = "portrait" | "landscape";
@@ -95,6 +97,7 @@ function clamp(value: number, min: number, max: number) {
 export default function QuickPrintPage() {
   const { data, update } = useStorage();
   const { t } = useI18n();
+  const navigate = useNavigate();
   const prefs = data.settings.print;
   const setPrefs = (patch: Partial<typeof prefs>) =>
     update((d) => ({ ...d, settings: { ...d.settings, print: { ...d.settings.print, ...patch } } }));
@@ -940,6 +943,8 @@ export default function QuickPrintPage() {
 
   const objectCount = objects.length;
   const sortedObjects = useMemo(() => [...objects].sort((a, b) => b.zIndex - a.zIndex), [objects]);
+  const transferSelection = new Set(selectedIds.length ? selectedIds : selectedId ? [selectedId] : []);
+  const transferableImages = objects.filter((item) => item.src && (!transferSelection.size || transferSelection.has(item.id)));
 
   return (
     <div ref={pageRef} className="max-w-[1500px] mx-auto">
@@ -951,6 +956,15 @@ export default function QuickPrintPage() {
         <div className="flex flex-wrap gap-2 no-print">
           <button className="btn btn-secondary" onClick={undo} disabled={!undoStack.current.length}><Icon name="undo" /> {t("undo")}</button>
           <button className="btn btn-secondary" onClick={redo} disabled={!redoStack.current.length}><Icon name="rotate-right" /> {t("redo")}</button>
+          <button
+            className="btn btn-secondary"
+            onClick={() => {
+              queueEditorTransfer(transferableImages.map((item) => ({ src: item.src!, name: item.name })));
+              navigate("/editor");
+            }}
+            disabled={!transferableImages.length}
+            title={t("editInEditor")}
+          ><Icon name="edit" /> {t("editInEditor")}</button>
           <button className="btn btn-secondary" onClick={handleClear} disabled={!objectCount}><Icon name="trash" /> {t("clearSheet")}</button>
           <button className="btn btn-primary" onClick={() => void printSheet()} disabled={!objectCount}><Icon name="print" /> {t("printSheet")}</button>
         </div>

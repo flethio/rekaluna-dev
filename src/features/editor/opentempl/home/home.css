@@ -1,0 +1,905 @@
+/* Home runs dark whatever the editor theme is: the templates are the colour here. */
+.editor-app-frame {
+  overscroll-behavior: none;
+}
+.editor-app-frame .home {
+  overflow-x: clip;
+  overscroll-behavior: none;
+  --paper: #0c0c0e;
+  --paper-2: #121215;
+  --sheet: #17171a;
+  --sheet-2: #1d1d21;
+  --ink: #f2f1ec;
+  --ink-2: #a9a9b1;
+  --ink-3: #6c6c75;
+  --line: #28282d;
+  --line-2: #1f1f23;
+  --hover: #222226;
+  --press: #2b2b30;
+  color-scheme: dark;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+.editor-app-frame .home main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 56px) 40px;
+}
+.editor-app-frame .home .grow {
+  flex: 1;
+}
+
+/* ---------- top ---------- */
+
+.editor-app-frame .home-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Full width, so nothing shows past its ends when the page scrolls under it;
+     the padding keeps its contents on the same 1480 px column as the page. */
+  padding: 14px max(clamp(16px, 4vw, 56px), calc((100% - 1480px) / 2 + clamp(16px, 4vw, 56px)));
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line-2);
+}
+.editor-app-frame .home-brand {
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: 18px;
+}
+.editor-app-frame .home-nav {
+  display: flex;
+  gap: 2px;
+}
+.editor-app-frame .home-nav a,
+.editor-app-frame .home-nav button {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.editor-app-frame .home-nav a:hover,
+.editor-app-frame .home-nav button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.editor-app-frame .home-top a.btn {
+  text-decoration: none;
+}
+
+/* ---------- hero ---------- */
+
+/* A poster in cobalt: the sentence on top, the facts in columns at the foot,
+   the twelve column grid left visible. It runs under the sticky top bar. */
+.editor-app-frame .hero {
+  --blue: #2131f5;
+  --on: #f6f5f0;
+  position: relative;
+  display: flex;
+  min-height: max(640px, min(100svh, 980px));
+  margin-top: -64px;
+  background: var(--blue);
+  color: var(--on);
+}
+.editor-app-frame .hero-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 120px clamp(16px, 4vw, 56px) 36px;
+}
+/* Copy on the left, the collage on the right. Plain type, square buttons. */
+.editor-app-frame .hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  flex: 1;
+}
+.editor-app-frame .hero-kinds {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 26px;
+  color: #c9d0ff;
+}
+.editor-app-frame .hero-copy h1 {
+  margin: 0;
+  max-width: 9.5em;
+  font-size: clamp(48px, 6.4vw, 100px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  color: var(--on);
+}
+.editor-app-frame .hero-copy p {
+  max-width: 400px;
+  margin: 28px 0 32px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+.editor-app-frame .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.editor-app-frame .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0c0c0e;
+  background: #fff;
+  transition: background 0.15s;
+}
+.editor-app-frame .hero-btn:hover {
+  background: #e9e9ff;
+}
+.editor-app-frame .hero-btn.is-ghost {
+  color: var(--on);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+.editor-app-frame .hero-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* A bundled template keeps the Rekaluna preview self-contained and offline. */
+.editor-app-frame .home-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: min(100%, 600px, calc(64vh * 600 / 640));
+  aspect-ratio: 600 / 640;
+}
+.editor-app-frame .home-sample-window {
+  display: grid;
+  place-items: center;
+  width: min(100%, 430px);
+  height: min(560px, 82%);
+  padding: 18px;
+  background: #f4f2ec;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transform: rotate(1.5deg);
+}
+.editor-app-frame .home-sample-window svg {
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+/* ---------- the optional source poster bloom (not mounted in Rekaluna) ---------- */
+
+.editor-app-frame .bloom {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 600px, calc(64vh * 600 / 640));
+  aspect-ratio: 600 / 640;
+}
+.editor-app-frame .bloom-img {
+  position: absolute;
+  overflow: hidden;
+}
+.editor-app-frame .bloom-img img {
+  position: absolute;
+  max-width: none;
+}
+.editor-app-frame .bloom canvas {
+  position: relative;
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* The editor's selection on the poster: dashed box, square handles, size tag. */
+.editor-app-frame .bloom-pick {
+  position: absolute;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  outline: 1.5px dashed #fff;
+  outline-offset: 6px;
+}
+.editor-app-frame .bloom-pick i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 1.5px solid var(--blue);
+}
+.editor-app-frame .bloom-pick .tl {
+  left: -12px;
+  top: -12px;
+}
+.editor-app-frame .bloom-pick .tr {
+  right: -12px;
+  top: -12px;
+}
+.editor-app-frame .bloom-pick .bl {
+  left: -12px;
+  bottom: -12px;
+}
+.editor-app-frame .bloom-pick .br {
+  right: -12px;
+  bottom: -12px;
+}
+.editor-app-frame .bloom-credit {
+  position: absolute;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+.editor-app-frame .bloom-credit:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.editor-app-frame .bloom-size {
+  position: absolute;
+  left: -7px;
+  bottom: calc(100% + 16px);
+  padding: 3px 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #0c0c0e;
+  background: #fff;
+}
+
+.editor-app-frame .hero-base {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+  margin-top: 64px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.editor-app-frame .hero-ask {
+  grid-column: 1 / span 6;
+  padding-right: 24px;
+}
+.editor-app-frame .hero-ask label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.editor-app-frame .hero-ask-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--on);
+}
+.editor-app-frame .hero-ask input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--on);
+  caret-color: var(--on);
+  font-size: clamp(24px, 2.5vw, 36px);
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.editor-app-frame .hero-ask input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+.editor-app-frame .hero-ask-row > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  color: #0c0c0e;
+  background: var(--on);
+}
+.editor-app-frame .hero-col {
+  grid-column: span 2;
+  color: rgba(255, 255, 255, 0.78);
+}
+.editor-app-frame .hero-col b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--on);
+}
+.editor-app-frame .hero-n {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+.editor-app-frame .hero-blanks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.editor-app-frame .hero-blanks button,
+.editor-app-frame .custom-row button {
+  padding: 0;
+  color: var(--on);
+  text-decoration: underline 1px rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+}
+.editor-app-frame .hero-blanks button:hover,
+.editor-app-frame .custom-row button:hover {
+  text-decoration-color: currentColor;
+}
+.editor-app-frame .custom-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.editor-app-frame .custom-row input {
+  width: 58px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--on);
+  font-size: 13px;
+}
+
+/* The top bar turns clear over the blue. */
+/* Over the hero the bar takes the hero's own blue, so it is solid without a visible edge. */
+.editor-app-frame .home-top.is-on-hero {
+  --ink: #fff;
+  --ink-2: rgba(255, 255, 255, 0.82);
+  --line: rgba(255, 255, 255, 0.4);
+  --hover: rgba(255, 255, 255, 0.14);
+  background: #2131f5;
+  box-shadow: none;
+}
+.editor-app-frame .home-top.is-on-hero .btn-outline {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 1000px) {
+  .editor-app-frame .hero-top {
+    grid-template-columns: 1fr;
+  }
+  .editor-app-frame .home-sample {
+    justify-self: center;
+    width: min(100%, 520px);
+  }
+  .editor-app-frame .bloom {
+    justify-self: center;
+    width: min(100%, 520px);
+  }
+  .editor-app-frame .hero-ask {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+  .editor-app-frame .hero-col {
+    grid-column: span 4;
+  }
+}
+@media (max-width: 640px) {
+  .editor-app-frame .hero {
+    min-height: 0;
+  }
+  .editor-app-frame .hero-in {
+    padding-top: 104px;
+  }
+  .editor-app-frame .hero-col {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- sections ---------- */
+
+.editor-app-frame .home-section {
+  margin: 0 0 64px;
+}
+.editor-app-frame .home-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.editor-app-frame .home-section-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.editor-app-frame .home-section-head p {
+  margin: 6px 0 0;
+  max-width: 560px;
+}
+.editor-app-frame .home-search {
+  width: min(280px, 40vw);
+}
+.editor-app-frame .home-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+.editor-app-frame .design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+.editor-app-frame .design-card {
+  min-width: 0;
+}
+.editor-app-frame .design-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.15;
+  border-radius: var(--r-3);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.2s var(--ease);
+}
+.editor-app-frame .design-thumb:hover {
+  background: var(--sheet);
+}
+.editor-app-frame .design-paper {
+  display: block;
+  max-width: 86%;
+  max-height: 86%;
+  background: #fff;
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s var(--ease);
+  overflow: hidden;
+}
+.editor-app-frame .design-thumb:hover .design-paper {
+  transform: translateY(-3px);
+}
+.editor-app-frame .design-paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editor-app-frame .design-star {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--accent);
+}
+.editor-app-frame .design-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 2px 0;
+}
+.editor-app-frame .design-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-app-frame .design-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.editor-app-frame .home-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px;
+  border-radius: var(--r-3);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink-2);
+}
+.editor-app-frame .home-empty p {
+  margin: 0;
+}
+
+/* Looks: the way into Generate */
+.editor-app-frame .looks-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+}
+.editor-app-frame .look-tile {
+  flex: none;
+  width: 168px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  scroll-snap-align: start;
+}
+.editor-app-frame .look-tile img {
+  width: 168px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: var(--r-2);
+  background: var(--sheet);
+  transition: transform 0.3s var(--ease);
+}
+.editor-app-frame .look-tile:hover {
+  color: var(--ink);
+}
+.editor-app-frame .look-tile:hover img {
+  transform: translateY(-3px);
+}
+
+/* The template wall */
+/* Sticks right under the top bar (its height is measured into --bar), and its
+   background runs out to both window edges so nothing shows around it. */
+.editor-app-frame .chips.vibe-chips {
+  position: sticky;
+  top: var(--bar, 64px);
+  z-index: 5;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 12px 0;
+  margin: -12px 0 8px;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--line-2);
+  clip-path: inset(0 -100vmax -1px);
+}
+.editor-app-frame .vibe-chips .chip {
+  flex: none;
+}
+.editor-app-frame .tpl-blurb {
+  margin: 0 0 16px;
+}
+.editor-app-frame .masonry {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.editor-app-frame .wall {
+  columns: 5 220px;
+  column-gap: 20px;
+}
+.editor-app-frame .wall-card {
+  display: block;
+  width: 100%;
+  margin: 0 0 24px;
+  break-inside: avoid;
+  text-align: left;
+}
+.editor-app-frame .wall-card img {
+  height: auto;
+  aspect-ratio: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: var(--sheet);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.9);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.editor-app-frame .wall-card:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.95);
+}
+.editor-app-frame .wall-live {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.editor-app-frame .wall-live svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.editor-app-frame .wall-meta {
+  display: grid;
+  gap: 1px;
+  padding: 9px 2px 0;
+}
+.editor-app-frame .wall-meta b {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+.editor-app-frame .wall-meta span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Made by Noah: quiet grey until hovered, the same credit as on OpenRoll and OpenCursor. */
+.editor-app-frame .credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.editor-app-frame .credit img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.editor-app-frame .credit span {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+}
+.editor-app-frame .credit b {
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+.editor-app-frame .credit-badge {
+  margin: 0 4px 0 3px;
+}
+.editor-app-frame .credit:hover {
+  color: var(--ink-2);
+}
+.editor-app-frame .credit:hover b {
+  color: var(--ink);
+}
+.editor-app-frame .home-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line-2);
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.editor-app-frame .home-drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  border: 2px dashed var(--accent);
+  background: rgba(12, 12, 14, 0.86);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .editor-app-frame .home-nav button:last-child {
+    display: none;
+  }
+  .editor-app-frame .home-brand {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .editor-app-frame .home-top .btn-outline:last-child {
+    display: none;
+  }
+}
+
+.editor-app-frame #your-designs {
+  padding-top: 72px;
+}
+.editor-app-frame .home-none {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+.editor-app-frame .text-link {
+  color: var(--ink-2);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.editor-app-frame .text-link:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.editor-app-frame .home-foot .home-brand,
+.editor-app-frame .home-foot > span:first-child {
+  color: var(--ink);
+}
+
+/* On the blue bar the primary button turns white, so it is never blue on blue. */
+.editor-app-frame .home-top.is-on-hero .btn-primary {
+  color: #0c0c0e;
+  background: #fff;
+}
+.editor-app-frame .home-top a.btn-primary {
+  text-decoration: none;
+}
+.editor-app-frame .hero-credit {
+  margin-top: 28px;
+  font-size: 13px;
+}
+.editor-app-frame .hero-credit .credit,
+.editor-app-frame .hero-credit .credit b {
+  color: rgba(255, 255, 255, 0.78);
+}
+.editor-app-frame .hero-credit .credit:hover,
+.editor-app-frame .hero-credit .credit:hover b {
+  color: #fff;
+}
+.editor-app-frame .hero-credit .credit img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- phones ---------- */
+
+.editor-app-frame .home-menu-btn {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.editor-app-frame .home-sheet {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  padding: 8px clamp(16px, 4vw, 56px) 16px;
+  background: inherit;
+  box-shadow: 0 1px 0 var(--line-2);
+}
+.editor-app-frame .home-top.is-on-hero .home-sheet {
+  background: #2131f5;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.editor-app-frame .home-sheet a,
+.editor-app-frame .home-sheet button {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  text-decoration: none;
+}
+.editor-app-frame .home-top.is-on-hero .home-sheet a,
+.editor-app-frame .home-top.is-on-hero .home-sheet button {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.editor-app-frame .home-sheet > :last-child {
+  border-bottom: 0;
+}
+@media (max-width: 720px) {
+  .editor-app-frame .home-top {
+    gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .editor-app-frame .home-top .home-nav,
+  .editor-app-frame .home-top .home-open {
+    display: none;
+  }
+  .editor-app-frame .home-top .home-menu-btn {
+    display: grid;
+    flex: none;
+    min-width: 40px;
+  }
+  .editor-app-frame .home-brand {
+    margin-right: 0;
+  }
+  .editor-app-frame .home-top .btn-primary {
+    flex: none;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+  /* The poster needs room to read; on a phone the words carry the hero. */
+  .editor-app-frame .home-sample,
+  .editor-app-frame .bloom {
+    display: none;
+  }
+  .editor-app-frame .hero {
+    min-height: 0;
+  }
+  .editor-app-frame .hero-in {
+    padding-top: 96px;
+  }
+  .editor-app-frame .hero-top {
+    display: block;
+  }
+  .editor-app-frame .hero-copy h1 {
+    font-size: clamp(44px, 13vw, 60px);
+  }
+  .editor-app-frame .hero-copy p {
+    margin: 20px 0 24px;
+  }
+  .editor-app-frame .hero-base {
+    margin-top: 48px;
+  }
+  .editor-app-frame .home-foot {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .editor-app-frame .home-foot .grow {
+    display: none;
+  }
+}
+
+.editor-app-frame .gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.editor-app-frame .gh-link:hover {
+  color: var(--ink);
+}
+.editor-app-frame .home-gh .gh-link {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--ink-2);
+}
+.editor-app-frame .home-gh .gh-link:hover {
+  background: var(--hover);
+}
+.editor-app-frame .home-foot .gh-link {
+  margin-right: 12px;
+}
+@media (max-width: 720px) {
+  .editor-app-frame .home-gh .gh-link {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.editor-app-frame .hero-desktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+.editor-app-frame .hero-desktop:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.editor-app-frame .home-foot-link {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.editor-app-frame .home-foot-link:hover {
+  color: var(--ink);
+}

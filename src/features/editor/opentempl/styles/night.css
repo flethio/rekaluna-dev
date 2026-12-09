@@ -1,0 +1,859 @@
+/*
+  OpenTempl interface, second edition. Dark by default: graphite surfaces, warm
+  off white ink, one cobalt accent for the action that matters on each screen,
+  a calm blue kept only for selection on the canvas. Pills for choices, big
+  soft radii for surfaces, pixel icons as the one playful note. Loaded after
+  app.css: it redefines the tokens and reshapes the shared components.
+*/
+
+.editor-app-frame,
+html[data-theme='dark'] .editor-app-frame {
+  --paper: #0c0c0e;
+  --paper-2: #121215;
+  --sheet: #17171a;
+  --sheet-2: #1d1d21;
+  --ink: #f2f1ec;
+  --ink-2: #a9a9b1;
+  --ink-3: #6c6c75;
+  --line: #28282d;
+  --line-2: #1f1f23;
+  --hover: #222226;
+  --press: #2b2b30;
+  --cobalt: #6a85ff;
+  --cobalt-2: #5874f5;
+  --cobalt-soft: rgba(106, 133, 255, 0.2);
+  --accent: #2131f5;
+  --accent-2: #1a28d6;
+  --accent-ink: #ffffff;
+  --tomato: #ff5a44;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-3: 0 32px 80px -16px rgba(0, 0, 0, 0.75), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --rad-sm: 6px;
+  --rad: 8px;
+  --rad-menu: 10px;
+  --rad-lg: 12px;
+  --rad-xl: 16px;
+  --danger: #ff6a5a;
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 18px;
+  --r-4: 24px;
+  --rail: 76px;
+  --panel: 344px;
+  --top: 56px;
+  color-scheme: dark;
+}
+
+html[data-theme='light'] .editor-app-frame {
+  --paper: #ececea;
+  --paper-2: #e4e4e1;
+  --sheet: #ffffff;
+  --sheet-2: #f6f6f4;
+  --ink: #0c0c0e;
+  --ink-2: #55555d;
+  --ink-3: #8c8c94;
+  --line: #dcdcd8;
+  --line-2: #e8e8e5;
+  --hover: #f0f0ed;
+  --press: #e6e6e2;
+  --cobalt: #2131f5;
+  --cobalt-2: #1a28d6;
+  --cobalt-soft: #e5e7ff;
+  --accent: #2131f5;
+  --accent-2: #1a28d6;
+  --danger: #d22b1b;
+  --shadow-1: 0 1px 2px rgba(12, 12, 14, 0.06);
+  --shadow-2: 0 12px 32px -10px rgba(12, 12, 14, 0.18), 0 2px 6px rgba(12, 12, 14, 0.06);
+  --shadow-3: 0 32px 80px -18px rgba(12, 12, 14, 0.3), 0 4px 14px rgba(12, 12, 14, 0.08);
+  color-scheme: light;
+}
+
+.editor-app-frame {
+  background: var(--paper);
+  letter-spacing: -0.005em;
+}
+.editor-app-frame ::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.editor-app-frame :focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.editor-app-frame * {
+  scrollbar-color: var(--press) transparent;
+}
+
+/* ---------- buttons ---------- */
+
+.editor-app-frame .btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--rad);
+  font-weight: 500;
+  color: var(--ink);
+  gap: 7px;
+}
+.editor-app-frame .btn:hover {
+  background: var(--hover);
+}
+.editor-app-frame .btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+.editor-app-frame .btn-primary:hover {
+  background: var(--accent-2);
+}
+.editor-app-frame .btn-primary:active {
+  background: var(--accent-2);
+  transform: scale(0.98);
+}
+.editor-app-frame .btn-primary:disabled {
+  background: var(--press);
+  color: var(--ink-3);
+}
+.editor-app-frame .btn-ink,
+html[data-theme='dark'] .editor-app-frame .btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+.editor-app-frame .btn-ink:hover,
+html[data-theme='dark'] .editor-app-frame .btn-ink:hover {
+  background: var(--ink-2);
+}
+.editor-app-frame .btn-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.editor-app-frame .btn-outline:hover {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--press);
+}
+.editor-app-frame .btn-sm {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--rad);
+}
+.editor-app-frame .btn-lg {
+  height: 40px;
+}
+.editor-app-frame .icon-btn {
+  border-radius: var(--rad);
+  color: var(--ink-2);
+}
+.editor-app-frame .icon-btn:hover {
+  color: var(--ink);
+}
+.editor-app-frame .icon-btn.is-on {
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+/* ---------- inputs ---------- */
+
+.editor-app-frame .field {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: var(--rad);
+  height: 34px;
+  padding: 0 11px;
+}
+.editor-app-frame .field:hover {
+  border-color: var(--ink-3);
+}
+.editor-app-frame .field:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame .num {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: var(--rad);
+}
+.editor-app-frame .num:hover {
+  border-color: var(--ink-3);
+}
+.editor-app-frame .num:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame input[type='range'] {
+  accent-color: var(--ink);
+}
+.editor-app-frame .switch {
+  background: var(--press);
+}
+.editor-app-frame .switch.is-on {
+  background: var(--accent);
+}
+.editor-app-frame .switch.is-on::after,
+.editor-app-frame .switch.is-on span {
+  background: var(--accent-ink);
+}
+.editor-app-frame .seg {
+  background: var(--sheet-2);
+  border-radius: var(--rad);
+  padding: 2px;
+}
+.editor-app-frame .seg button {
+  border-radius: var(--rad-sm);
+  color: var(--ink-2);
+}
+.editor-app-frame .seg button.is-on {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* ---------- chips: the one place a full pill is right (a toggled filter) ---------- */
+
+.editor-app-frame .chip {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  border: 1px solid var(--line);
+}
+.editor-app-frame .chip:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.editor-app-frame .chip.is-on,
+html[data-theme='dark'] .editor-app-frame .chip.is-on {
+  background: var(--cobalt-soft);
+  border-color: transparent;
+  color: var(--cobalt);
+}
+
+/* ---------- shell ---------- */
+
+.editor-app-frame .editor {
+  background: var(--paper);
+}
+.editor-app-frame .topbar {
+  background: var(--paper);
+  border-bottom: 0;
+  padding: 0 12px 0 0;
+  gap: 4px;
+}
+.editor-app-frame .topbar .sep {
+  background: var(--line);
+  height: 18px;
+}
+.editor-app-frame .topbar .title {
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: var(--rad);
+  padding: 7px 10px;
+}
+.editor-app-frame .topbar .title:hover {
+  background: var(--hover);
+}
+.editor-app-frame .topbar .title:focus {
+  background: var(--sheet);
+  box-shadow: none;
+}
+.editor-app-frame .topbar .saved {
+  color: var(--ink-3);
+}
+.editor-app-frame .topbar .size-chip {
+  background: var(--sheet);
+  color: var(--ink-3);
+  border-radius: var(--rad-sm);
+  padding: 4px 8px;
+}
+
+.editor-app-frame .rail {
+  background: var(--paper);
+  border-right: 0;
+  padding: 4px 8px 10px;
+  gap: 4px;
+}
+.editor-app-frame .rail-item {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  border-radius: var(--rad-lg);
+  padding: 7px 0 6px;
+  gap: 4px;
+}
+.editor-app-frame .rail-item:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.editor-app-frame .rail-item .icon {
+  width: 40px;
+  height: 32px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: var(--rad);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+.editor-app-frame .rail-item:hover .icon {
+  background: var(--hover);
+  transform: none;
+}
+.editor-app-frame .rail-item.is-on {
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+.editor-app-frame .rail-item.is-on .icon {
+  background: var(--press);
+  color: var(--ink);
+}
+.editor-app-frame .rail-item.is-on::before {
+  display: none;
+}
+
+.editor-app-frame .panel {
+  background: var(--sheet);
+  border-right: 0;
+  border-radius: var(--rad-lg);
+  margin: 0;
+  transition: width 0.24s var(--ease), margin 0.24s var(--ease);
+}
+.editor-app-frame .panel.is-open {
+  margin: 0 8px 8px 0;
+  box-shadow: none;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.editor-app-frame .panel-head {
+  padding: 18px 18px 10px;
+}
+.editor-app-frame .panel-head h2 {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+.editor-app-frame .panel-body {
+  padding: 4px 18px 24px;
+}
+.editor-app-frame .panel-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.editor-app-frame .panel-collapse {
+  background: var(--sheet);
+  border-color: var(--line-2);
+}
+
+.editor-app-frame .workspace {
+  background: var(--paper);
+}
+.editor-app-frame .viewport {
+  background-color: var(--paper);
+}
+.editor-app-frame .page-stage,
+html[data-theme='dark'] .editor-app-frame .page-stage {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+html[data-theme='light'] .editor-app-frame .page-stage {
+  box-shadow: 0 0 0 1px rgba(12, 12, 14, 0.06), 0 24px 48px -28px rgba(12, 12, 14, 0.35);
+}
+.editor-app-frame .page-head .num {
+  color: var(--ink-3);
+}
+.editor-app-frame .page-head .name {
+  color: var(--ink-2);
+}
+.editor-app-frame .add-page {
+  border-color: var(--line);
+  color: var(--ink-3);
+  border-radius: var(--rad-lg);
+}
+.editor-app-frame .add-page:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+/* context toolbar and the little bar over a selection */
+.editor-app-frame .ctxbar {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--rad-lg);
+  box-shadow: none;
+}
+.editor-app-frame .ctxbar .div {
+  background: var(--line);
+}
+.editor-app-frame .ctxbar .tbtn {
+  border-radius: var(--rad);
+  color: var(--ink);
+}
+.editor-app-frame .ctxbar .tbtn:hover {
+  background: var(--hover);
+}
+.editor-app-frame .ctxbar .tbtn.is-on {
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+.editor-app-frame .font-pick,
+.editor-app-frame .size-box {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: var(--rad);
+}
+.editor-app-frame .quickbar,
+html[data-theme='dark'] .editor-app-frame .quickbar,
+.editor-app-frame .crop-bar,
+html[data-theme='dark'] .editor-app-frame .crop-bar {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--rad-menu);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+}
+.editor-app-frame .crop-bar button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.editor-app-frame .statusbar {
+  background: var(--paper);
+  border-top: 0;
+  color: var(--ink-2);
+}
+.editor-app-frame .statusbar .zoom span {
+  color: var(--ink);
+}
+.editor-app-frame .strip {
+  background: var(--paper);
+  border-top: 1px solid var(--line-2);
+}
+.editor-app-frame .strip-page.is-on {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* ---------- floating surfaces ---------- */
+
+.editor-app-frame .menu,
+.editor-app-frame .popover {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--rad-menu);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+}
+.editor-app-frame .popover {
+  border-radius: var(--rad-lg);
+}
+.editor-app-frame .menu-item {
+  border-radius: var(--rad-sm);
+}
+.editor-app-frame .menu-item:hover,
+.editor-app-frame .menu-item.is-active {
+  background: var(--press);
+}
+.editor-app-frame .menu-item .kbd {
+  color: var(--ink-3);
+}
+.editor-app-frame .menu-sep {
+  background: var(--line);
+}
+.editor-app-frame .scrim {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: none;
+}
+.editor-app-frame .dialog {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--rad-xl);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+}
+.editor-app-frame .dialog-head h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.editor-app-frame .toast,
+html[data-theme='dark'] .editor-app-frame .toast,
+.editor-app-frame .tip,
+html[data-theme='dark'] .editor-app-frame .tip,
+.editor-app-frame .live-label,
+html[data-theme='dark'] .editor-app-frame .live-label {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--rad-sm);
+}
+.editor-app-frame .toast {
+  padding: 10px 14px;
+  border-radius: var(--rad);
+}
+.editor-app-frame .cmdk {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--rad-xl);
+  box-shadow: var(--shadow-3);
+}
+.editor-app-frame .cmdk-item {
+  border-radius: var(--rad);
+}
+.editor-app-frame .cmdk-item.is-active {
+  background: var(--press);
+}
+.editor-app-frame kbd {
+  background: var(--press);
+  border-color: var(--line);
+  color: var(--ink-2);
+  border-radius: var(--rad-sm);
+}
+
+/* ---------- panel contents ---------- */
+
+.editor-app-frame .tile,
+.editor-app-frame .shape-tile,
+.editor-app-frame .effect-tile .face,
+.editor-app-frame .text-preset,
+.editor-app-frame .combo-tile {
+  background: var(--sheet-2);
+  border-radius: var(--rad);
+  color: var(--ink);
+}
+.editor-app-frame .tile:hover,
+.editor-app-frame .shape-tile:hover,
+.editor-app-frame .text-preset:hover,
+.editor-app-frame .combo-tile:hover {
+  background: var(--hover);
+}
+.editor-app-frame .effect-tile.is-on .face {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.editor-app-frame .swatch.is-on {
+  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink);
+}
+.editor-app-frame .layer-row {
+  border-radius: var(--rad);
+}
+.editor-app-frame .layer-row.is-on {
+  background: var(--cobalt-soft);
+}
+.editor-app-frame .empty {
+  color: var(--ink-3);
+}
+.editor-app-frame .dropzone {
+  border-color: var(--line);
+  border-radius: var(--rad-lg);
+}
+.editor-app-frame .dropzone.is-over {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+.editor-app-frame .hint,
+.editor-app-frame .muted {
+  color: var(--ink-3);
+}
+
+/* The quiet loading line used instead of the old mascot. */
+.editor-app-frame .loading-line {
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.editor-app-frame .loading-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--ink);
+  border-radius: 2px;
+  animation: opentempl-loading-slide 1.1s var(--ease) infinite;
+}
+@keyframes opentempl-loading-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ---------- refinement: one scale, flat panels, quiet states ---------- */
+
+/* Native selects wear the same chrome as every other input. */
+.editor-app-frame select,
+.editor-app-frame select.num {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 34px;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238c8c94' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background-size: 12px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.editor-app-frame select:hover {
+  border-color: var(--ink-3);
+}
+.editor-app-frame select:focus-visible {
+  outline: 0;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame select.num {
+  height: 30px;
+  padding: 0 28px 0 10px;
+}
+.editor-app-frame select option {
+  color: #0c0c0e;
+  background: #fff;
+}
+
+/* A dropdown trigger that matches the select, for lists too long for a native one. */
+.editor-app-frame .select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  background: var(--sheet);
+  color: var(--ink);
+}
+.editor-app-frame .select-btn:hover {
+  border-color: var(--ink-3);
+}
+.editor-app-frame .select-btn .icon {
+  color: var(--ink-3);
+}
+.editor-app-frame .menu-scroll {
+  max-height: 320px;
+}
+
+.editor-app-frame .link-btn {
+  padding: 4px 0;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  border-radius: var(--rad-sm);
+}
+.editor-app-frame .link-btn:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink-3);
+}
+
+.editor-app-frame .menu-item.is-danger {
+  color: var(--danger);
+}
+.editor-app-frame .menu-item:disabled {
+  color: var(--ink-3);
+}
+
+/* Page toolbar */
+.editor-app-frame .bg-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--rad-sm);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  flex: none;
+}
+
+/* Tools: a flat list */
+.editor-app-frame .tool-list {
+  display: grid;
+  gap: 2px;
+}
+.editor-app-frame .tool-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--rad);
+  text-align: left;
+  color: var(--ink);
+  font-weight: 450;
+}
+.editor-app-frame .tool-row:hover {
+  background: var(--hover);
+}
+.editor-app-frame .tool-row .icon {
+  color: var(--ink-2);
+}
+.editor-app-frame .tool-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editor-app-frame .layer-row .name {
+  min-width: 0;
+}
+
+/* Export and share */
+.editor-app-frame .format-grid {
+  grid-auto-rows: 1fr;
+}
+.editor-app-frame .format-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--rad-lg);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 62px;
+}
+.editor-app-frame .format-card:hover {
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+.editor-app-frame .format-card.is-on {
+  background: var(--cobalt-soft);
+  box-shadow: inset 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame .format-card .hint {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-app-frame .slider-row.is-bare {
+  grid-template-columns: 1fr;
+  margin: 8px 0 4px;
+}
+.editor-app-frame .share-card {
+  padding: 16px;
+  border-radius: var(--rad-lg);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.editor-app-frame .share-card-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.editor-app-frame .share-card-text {
+  margin: 0 0 12px;
+}
+
+/* Selection: square handles, one weight */
+.editor-app-frame .hover-outline {
+  box-shadow: 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame .selection,
+.editor-app-frame .selection.is-group {
+  box-shadow: 0 0 0 1px var(--cobalt);
+}
+.editor-app-frame .selection.is-locked {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+.editor-app-frame .handle,
+.editor-app-frame .handle-n,
+.editor-app-frame .handle-s,
+.editor-app-frame .handle-e,
+.editor-app-frame .handle-w {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  border: 1px solid var(--cobalt);
+  transition: none;
+}
+.editor-app-frame .handle:hover {
+  transform: none;
+  background: var(--cobalt-soft);
+}
+.editor-app-frame .rotate-handle {
+  width: 24px;
+  height: 24px;
+  margin: 16px 0 0 -12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  color: var(--ink);
+}
+.editor-app-frame .selection.has-connect .rotate-handle {
+  margin-top: 36px;
+}
+.editor-app-frame .line-handle {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 0;
+  background: #fff;
+  border: 1px solid var(--cobalt);
+  box-shadow: none;
+}
+.editor-app-frame .connect-dot {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  box-shadow: inset 0 0 0 1px var(--cobalt);
+  opacity: 0;
+  transition: opacity 0.14s var(--ease) 0.22s, transform 0.14s var(--ease);
+}
+.editor-app-frame .connect-dot::after {
+  inset: 3px;
+}
+.editor-app-frame .connect-dot.is-near,
+.editor-app-frame .connect-dot:hover {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.editor-app-frame .connect-dot:hover {
+  transform: none;
+}
+.editor-app-frame .lock-badge {
+  right: -8px;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--rad-sm);
+}
+.editor-app-frame .quickbar {
+  transform: translate(-50%, -100%);
+  border-radius: var(--rad-menu);
+  animation: none;
+}
+.editor-app-frame .quickbar.is-below {
+  transform: translate(-50%, 0);
+}
+.editor-app-frame .quickbar button {
+  border-radius: var(--rad-sm);
+}
+
+/* Present */
+.editor-app-frame .present-controls {
+  font-family: var(--font);
+  border-radius: var(--rad-lg);
+  backdrop-filter: none;
+}
+.editor-app-frame .present-controls .count {
+  font-family: var(--font);
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+}
+.editor-app-frame .present-controls button {
+  border-radius: var(--rad);
+}
+
+/* Command palette rows are plain text with the shortcut on the right. */
+.editor-app-frame .cmdk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 12px;
+}
