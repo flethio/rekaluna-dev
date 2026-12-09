@@ -17,7 +17,7 @@ import { smoothPath } from './draw';
 import { listUploads } from '../io/uploads';
 import { CommentDraft, CommentPins } from './Comments';
 import { PenLayer } from './PenTool';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
 interface Props {
   pageId: Id;
@@ -122,7 +122,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
         ? makeLine({ x: p.x, y: p.y - 12, w: 1, h: 24 })
         : kind === 'sticky'
           ? makeShape('rect', { x: p.x, y: p.y, w: 1, h: 1, fill: { type: 'solid', color: '#FFE600' }, radius: 6, shadow: { x: 0, y: 8, blur: 24, color: 'rgba(0,0,0,0.18)' } })
-          : makeShape(kind === 'ellipse' ? 'ellipse' : 'rect', { x: p.x, y: p.y, w: 1, h: 1, fill: { type: 'solid', color: COBALT } });
+          : makeShape(kind === 'ellipse' ? 'ellipse' : 'rect', { x: p.x, y: p.y, w: 1, h: 1, fill: { type: 'solid', color: REKALUNA_RED } });
     editor.doc.undo.stopCapturing();
     editor.doc.addElement(pageId, startEl);
     editor.ui.set({ selection: [startEl.id], activePageId: pageId });

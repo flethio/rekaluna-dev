@@ -54,6 +54,7 @@ export interface PhotoSheetPrefs {
   gap: number;
   fit: "fit" | "crop";
   cutLines: boolean;
+  whiteBorder: boolean;
   autoRotate: boolean;
   advancedMode: boolean;
 }
@@ -142,7 +143,7 @@ const DEFAULT_FAVORITES: Favorite[] = [
 ];
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: "light",
+  theme: "dark",
   print: {
     paper: "A4",
     orientation: "portrait",
@@ -158,6 +159,7 @@ const DEFAULT_SETTINGS: AppSettings = {
     gap: 3,
     fit: "fit",
     cutLines: true,
+    whiteBorder: true,
     autoRotate: false,
     advancedMode: false,
   },

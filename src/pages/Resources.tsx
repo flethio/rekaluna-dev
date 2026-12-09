@@ -132,7 +132,7 @@ export default function ResourcesPage() {
             key={c}
             onClick={() => setCat(c)}
             className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap border transition-snappy ${
-              cat === c ? "bg-[color:var(--brand)] text-white border-[color:var(--brand)]" : "hover:bg-[rgba(26,26,27,0.04)]"
+              cat === c ? "bg-[color:var(--brand)] text-white border-[color:var(--brand)]" : "hover:bg-[color:var(--hover)]"
             }`}
             style={{ borderColor: cat === c ? "var(--brand)" : "var(--line)" }}
           >

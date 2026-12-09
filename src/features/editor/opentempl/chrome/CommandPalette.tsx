@@ -6,7 +6,7 @@ import { SHAPE_KINDS } from '../render/shapes';
 import { makeShape, makeChart, makeQr, makeTable } from '../doc/factory';
 import { navigate } from '../App';
 import { toggleTheme } from '../ui/theme';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
 interface Command {
   label: string;
@@ -30,7 +30,7 @@ function commands(): Command[] {
       label: `Add ${s.label.toLowerCase()}`,
       group: 'Shapes',
 
-      run: (ed: Editor) => ed.add([makeShape(s.kind, { fill: { type: 'solid', color: COBALT } })]),
+      run: (ed: Editor) => ed.add([makeShape(s.kind, { fill: { type: 'solid', color: REKALUNA_RED } })]),
     })),
     { label: 'Undo', group: 'Edit', kbd: '⌘Z', run: (ed) => ed.undo() },
     { label: 'Redo', group: 'Edit', kbd: '⌘⇧Z', run: (ed) => ed.redo() },

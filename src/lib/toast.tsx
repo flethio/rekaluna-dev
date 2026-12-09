@@ -79,14 +79,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   t.kind === "success"
                     ? "rgba(22,163,74,0.1)"
                     : t.kind === "error"
-                    ? "rgba(180,35,24,0.1)"
-                    : "rgba(156,28,38,0.1)",
+                    ? "var(--danger-soft)"
+                    : "var(--brand-soft)",
                 color:
                   t.kind === "success"
                     ? "#16a34a"
                     : t.kind === "error"
-                    ? "#b42318"
-                    : "#9C1C26",
+                    ? "var(--danger)"
+                    : "var(--brand)",
               }}
             >
               <Icon name={t.kind === "success" ? "circle-check" : t.kind === "error" ? "circle-exclamation" : "circle-info"} size="xs" />

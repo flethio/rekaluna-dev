@@ -5,11 +5,11 @@ import { fillCss, patternDef } from '../render/paint';
 import { placeBackgroundPhoto, BACKGROUNDS } from './backgrounds';
 import { Icon } from '../ui/icons';
 import type { Fill } from '../doc/types';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
-const SOLIDS = ['#FFFFFF', '#EDEDF0', '#0B0B0D', COBALT, '#0AA0FF', '#9AA2EA', '#FF3C8E', '#FF4B39', '#FFE600', '#3EDD8A', '#F3E2C7', '#FFD8E4', '#123B2C', '#1B1240'];
+const SOLIDS = ['#FFFFFF', '#EDEDF0', '#0B0B0D', REKALUNA_RED, '#0AA0FF', '#9AA2EA', '#FF3C8E', '#FF4B39', '#FFE600', '#3EDD8A', '#F3E2C7', '#FFD8E4', '#123B2C', '#1B1240'];
 const PATTERN_PRESETS: Extract<Fill, { type: 'pattern' }>[] = [
-  { type: 'pattern', kind: 'dots', color: COBALT, background: '#EDEDF0', scale: 48 },
+  { type: 'pattern', kind: 'dots', color: REKALUNA_RED, background: '#EDEDF0', scale: 48 },
   { type: 'pattern', kind: 'grid', color: '#C9C9D3', background: '#FFFFFF', scale: 60 },
   { type: 'pattern', kind: 'stripes', color: '#FFE600', background: '#FFFFFF', scale: 80 },
   { type: 'pattern', kind: 'checker', color: '#0B0B0D', background: '#FFFFFF', scale: 120 },
@@ -18,11 +18,11 @@ const PATTERN_PRESETS: Extract<Fill, { type: 'pattern' }>[] = [
 ];
 
 const GRADS: Fill[] = [
-  { type: 'linear', angle: 160, stops: [{ offset: 0, color: COBALT }, { offset: 1, color: '#9AA2EA' }] },
+  { type: 'linear', angle: 160, stops: [{ offset: 0, color: REKALUNA_RED }, { offset: 1, color: '#9AA2EA' }] },
   { type: 'linear', angle: 180, stops: [{ offset: 0, color: '#FFE600' }, { offset: 1, color: '#FF4B39' }] },
   { type: 'linear', angle: 135, stops: [{ offset: 0, color: '#FF3C8E' }, { offset: 1, color: '#FFE600' }] },
   { type: 'radial', stops: [{ offset: 0, color: '#3EDD8A' }, { offset: 1, color: '#0B3D2E' }] },
-  { type: 'linear', angle: 180, stops: [{ offset: 0, color: '#0B0B0D' }, { offset: 1, color: COBALT }] },
+  { type: 'linear', angle: 180, stops: [{ offset: 0, color: '#0B0B0D' }, { offset: 1, color: REKALUNA_RED }] },
   { type: 'radial', stops: [{ offset: 0, color: '#FFFFFF' }, { offset: 1, color: '#D9D9DF' }] },
 ];
 

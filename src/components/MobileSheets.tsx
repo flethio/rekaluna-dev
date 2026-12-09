@@ -55,7 +55,7 @@ export function MobileSearch({ open, onClose }: { open: boolean; onClose: () => 
               });
               onClose();
             }}
-            className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[rgba(26,26,27,0.04)] text-left"
+            className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[color:var(--hover)] text-left"
           >
             <span className="w-9 h-9 rounded-lg flex items-center justify-center text-white" style={{ background: "var(--brand)" }}>
               <Icon name={c.icon} />
@@ -111,7 +111,7 @@ export function MoreSheet({
 
 function ActionTile({ icon, label, onClick }: { icon: string; label: string; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="flex flex-col items-center gap-1 p-3 rounded-xl hover:bg-[rgba(26,26,27,0.04)]">
+    <button onClick={onClick} className="flex flex-col items-center gap-1 p-3 rounded-xl hover:bg-[color:var(--hover)]">
       <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white" style={{ background: "var(--brand)" }}>
         <Icon name={icon} />
       </span>
@@ -124,7 +124,7 @@ function RowItem({ icon, label, onClick, last }: { icon: string; label: string; 
   return (
     <button
       onClick={onClick}
-      className={`w-full flex items-center gap-3 px-4 py-3 text-sm text-left hover:bg-[rgba(26,26,27,0.03)] ${last ? "" : "border-b"}`}
+      className={`w-full flex items-center gap-3 px-4 py-3 text-sm text-left hover:bg-[color:var(--hover)] ${last ? "" : "border-b"}`}
       style={{ borderColor: "var(--line)" }}
     >
       <Icon name={icon} className="text-muted" />

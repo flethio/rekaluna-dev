@@ -1,7 +1,7 @@
 /*
   OpenTempl interface, second edition. Dark by default: graphite surfaces, warm
-  off white ink, one cobalt accent for the action that matters on each screen,
-  a calm blue kept only for selection on the canvas. Pills for choices, big
+  off white ink, one Rekaluna red accent for the action that matters on each screen,
+  a soft red reserved for selection on the canvas. Pills for choices, big
   soft radii for surfaces, pixel icons as the one playful note. Loaded after
   app.css: it redefines the tokens and reshapes the shared components.
 */
@@ -19,11 +19,11 @@ html[data-theme='dark'] .editor-app-frame {
   --line-2: #1f1f23;
   --hover: #222226;
   --press: #2b2b30;
-  --cobalt: #6a85ff;
-  --cobalt-2: #5874f5;
-  --cobalt-soft: rgba(106, 133, 255, 0.2);
-  --accent: #2131f5;
-  --accent-2: #1a28d6;
+  --cobalt: #f06469;
+  --cobalt-2: #df4a53;
+  --cobalt-soft: rgba(240, 100, 105, 0.2);
+  --accent: #f06469;
+  --accent-2: #df4a53;
   --accent-ink: #ffffff;
   --tomato: #ff5a44;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -57,11 +57,11 @@ html[data-theme='light'] .editor-app-frame {
   --line-2: #e8e8e5;
   --hover: #f0f0ed;
   --press: #e6e6e2;
-  --cobalt: #2131f5;
-  --cobalt-2: #1a28d6;
-  --cobalt-soft: #e5e7ff;
-  --accent: #2131f5;
-  --accent-2: #1a28d6;
+  --cobalt: #cf2d3a;
+  --cobalt-2: #ad202b;
+  --cobalt-soft: #f9e3e5;
+  --accent: #cf2d3a;
+  --accent-2: #ad202b;
   --danger: #d22b1b;
   --shadow-1: 0 1px 2px rgba(12, 12, 14, 0.06);
   --shadow-2: 0 12px 32px -10px rgba(12, 12, 14, 0.18), 0 2px 6px rgba(12, 12, 14, 0.06);

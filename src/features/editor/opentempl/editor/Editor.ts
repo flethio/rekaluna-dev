@@ -14,7 +14,7 @@ import { luminance, recolor, refont, type FontPair } from '../tools/restyle';
 import { initialEditorState, type EditorState, type PanelId } from './state';
 import { localName } from '../ui/identity';
 import type { Comment } from '../doc/types';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
 const CONTEXTUAL: PanelId[] = ['font', 'color', 'effects', 'adjust', 'animate', 'position', 'chart', 'table'];
 
@@ -641,7 +641,7 @@ export class Editor {
 }
 
 export function commentColor(name: string) {
-  const colors = [COBALT, '#FF4B39', '#0E8A5F', '#FF3C8E', '#0AA0FF', '#7B5CFF'];
+  const colors = [REKALUNA_RED, '#FF4B39', '#0E8A5F', '#FF3C8E', '#0AA0FF', '#7B5CFF'];
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return colors[h % colors.length];

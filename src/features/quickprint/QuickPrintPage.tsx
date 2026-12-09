@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { Icon } from "../../lib/icons";
 import { useStorage } from "../../lib/storage-hooks";
@@ -98,21 +98,14 @@ export default function QuickPrintPage() {
   const { data, update } = useStorage();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
+  const photoSheetWorkspace = new URLSearchParams(location.search).get("tool") === "photo-sheet";
   const prefs = data.settings.print;
   const setPrefs = (patch: Partial<typeof prefs>) =>
     update((d) => ({ ...d, settings: { ...d.settings, print: { ...d.settings.print, ...patch } } }));
 
   const [objects, setObjects] = useState<CanvasObject[]>([]);
   const [photoSheetOpen, setPhotoSheetOpen] = useState(false);
-  const photoSheetButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    // AppShell mounts desktop and mobile routes; only the visible one opens a body portal.
-    if (new URLSearchParams(window.location.search).get("tool") === "photo-sheet"
-      && photoSheetButtonRef.current?.getClientRects().length) {
-      setPhotoSheetOpen(true);
-    }
-  }, []);
   const objectsRef = useRef<CanvasObject[]>([]);
   const undoStack = useRef<CanvasObject[][]>([]);
   const redoStack = useRef<CanvasObject[][]>([]);
@@ -768,10 +761,16 @@ export default function QuickPrintPage() {
   }, [paperBackground, paperHeight, paperWidth, prefs.orientation, printPaperHeight, printPaperWidth, t]);
 
   useEffect(() => {
-    const onPrintRequest = () => { void printSheet(); };
+    const onPrintRequest = () => {
+      if (photoSheetOpen || photoSheetWorkspace) {
+        window.dispatchEvent(new CustomEvent("rekaluna:print-photo-sheet"));
+        return;
+      }
+      void printSheet();
+    };
     window.addEventListener("rekaluna:print-sheet", onPrintRequest);
     return () => window.removeEventListener("rekaluna:print-sheet", onPrintRequest);
-  }, [printSheet]);
+  }, [photoSheetOpen, photoSheetWorkspace, printSheet]);
 
   const reorderLayers = (sourceId: string, targetId: string) => {
     if (!sourceId || !targetId || sourceId === targetId) return;
@@ -979,7 +978,7 @@ export default function QuickPrintPage() {
             <button className="btn btn-secondary" onClick={() => addFrame()}>
               <Icon name="frame" /> {t("addFrame")}
             </button>
-            <button ref={photoSheetButtonRef} className="btn btn-secondary" onClick={() => setPhotoSheetOpen(true)}>
+            <button className="btn btn-secondary" onClick={() => setPhotoSheetOpen(true)}>
               <Icon name="image" /> {t("photoSheet")}
             </button>
             <span className="text-xs text-muted ml-auto">{t("canvasDropHint")}</span>
@@ -1107,10 +1106,10 @@ export default function QuickPrintPage() {
                 aria-label={t("marginGuide")}
               />
               {guides.x !== null && (
-                <div className="absolute top-0 bottom-0 pointer-events-none no-print" style={{ left: `${guides.x}mm`, borderLeft: "1px solid #1677d2", zIndex: 1000 }} />
+                <div className="absolute top-0 bottom-0 pointer-events-none no-print" style={{ left: `${guides.x}mm`, borderLeft: "1px solid var(--brand)", zIndex: 1000 }} />
               )}
               {guides.y !== null && (
-                <div className="absolute left-0 right-0 pointer-events-none no-print" style={{ top: `${guides.y}mm`, borderTop: "1px solid #1677d2", zIndex: 1000 }} />
+                <div className="absolute left-0 right-0 pointer-events-none no-print" style={{ top: `${guides.y}mm`, borderTop: "1px solid var(--brand)", zIndex: 1000 }} />
               )}
 
               {objects.length === 0 && (
@@ -1137,7 +1136,7 @@ export default function QuickPrintPage() {
                       transform: "rotate(" + item.rotation + "deg)",
                       transformOrigin: "center center", zIndex: item.zIndex,
                       cursor: "move", touchAction: "none",
-                      outline: isDropTarget ? "2px solid #1677d2" : active ? "2px solid #9C1C26" : "none",
+                      outline: isDropTarget || active ? "2px solid var(--brand)" : "none",
                       outlineOffset: isDropTarget || active ? "2px" : "0",
                     }}
                     title={item.name}
@@ -1154,7 +1153,7 @@ export default function QuickPrintPage() {
                     </div>
                     {active && (
                       <>
-                        <div className="absolute inset-0 pointer-events-none no-print" style={{ border: "1px solid #9C1C26", borderRadius: shape.borderRadius }} />
+                        <div className="absolute inset-0 pointer-events-none no-print" style={{ border: "1px solid var(--brand)", borderRadius: shape.borderRadius }} />
                         {selectedCount <= 1 && (
                           <>
                             <div className="absolute left-1/2 -top-5 -translate-x-1/2 w-px h-4 no-print" style={{ background: "var(--brand)" }} />
@@ -1203,8 +1202,8 @@ export default function QuickPrintPage() {
                     top: selectionRect.y + "mm",
                     width: selectionRect.width + "mm",
                     height: selectionRect.height + "mm",
-                    border: "1px solid #1677d2",
-                    background: "rgba(22,119,210,.12)",
+                    border: "1px solid var(--brand)",
+                    background: "var(--brand-soft)",
                     zIndex: 9999,
                   }}
                 />
@@ -1329,7 +1328,7 @@ export default function QuickPrintPage() {
                 role="tab"
                 aria-selected={inspectorTab === tab.id}
                 onClick={() => setInspectorTab(tab.id)}
-                className={"rounded-lg px-2 py-2 flex items-center justify-center gap-1.5 text-xs font-medium transition-snappy " + (inspectorTab === tab.id ? "bg-[rgba(156,28,38,.09)] text-[color:var(--brand)]" : "text-muted hover:bg-[color:var(--canvas)]")}
+                className={"rounded-lg px-2 py-2 flex items-center justify-center gap-1.5 text-xs font-medium transition-snappy " + (inspectorTab === tab.id ? "bg-[color:var(--brand-soft)] text-[color:var(--brand)]" : "text-muted hover:bg-[color:var(--canvas)]")}
               >
                 <Icon name={tab.icon} />
                 <span>{tab.label}</span>
@@ -1448,7 +1447,7 @@ export default function QuickPrintPage() {
                   <div className="label mb-1.5">{t("shape")}</div>
                   <div className="grid grid-cols-3 gap-1">
                     {(["square", "rounded", "circle"] as FrameShape[]).map((shape) => (
-                      <button key={shape} aria-pressed={selected.shape === shape} onClick={() => updateSelectedShape(shape)} className={"border rounded-lg py-2 text-[10px] capitalize " + (selected.shape === shape ? "border-[color:var(--brand)] text-[color:var(--brand)] bg-[rgba(156,28,38,.06)]" : "border-[color:var(--line)]")}>{t(shape)}</button>
+                      <button key={shape} aria-pressed={selected.shape === shape} onClick={() => updateSelectedShape(shape)} className={"border rounded-lg py-2 text-[10px] capitalize " + (selected.shape === shape ? "border-[color:var(--brand)] text-[color:var(--brand)] bg-[color:var(--brand-soft)]" : "border-[color:var(--line)]")}>{t(shape)}</button>
                     ))}
                   </div>
                 </div>
@@ -1524,7 +1523,7 @@ export default function QuickPrintPage() {
                       event.preventDefault();
                       reorderLayers(event.dataTransfer.getData("text/plain"), item.id);
                     }}
-                    className={"w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs cursor-grab active:cursor-grabbing " + (selectedIds.includes(item.id) || selectedId === item.id ? "bg-[rgba(156,28,38,.09)] text-[color:var(--brand)]" : "hover:bg-[color:var(--canvas)]")}
+                    className={"w-full text-left flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs cursor-grab active:cursor-grabbing " + (selectedIds.includes(item.id) || selectedId === item.id ? "bg-[color:var(--brand-soft)] text-[color:var(--brand)]" : "hover:bg-[color:var(--canvas)]")}
                     title={t("reorderLayers")}
                   >
                     <Icon name="grip" className="text-muted" />
@@ -1558,7 +1557,14 @@ export default function QuickPrintPage() {
         }}
       />
 
-      <PhotoSheetBuilder open={photoSheetOpen} onClose={() => setPhotoSheetOpen(false)} />
+      <PhotoSheetBuilder
+        open={photoSheetOpen || photoSheetWorkspace}
+        mode={photoSheetWorkspace ? "workspace" : "modal"}
+        onClose={() => {
+          setPhotoSheetOpen(false);
+          if (photoSheetWorkspace) navigate("/print", { replace: true });
+        }}
+      />
 
       
     </div>
@@ -1572,7 +1578,7 @@ function ContextAction({ label, icon, onClick, danger = false }: {
   danger?: boolean;
 }) {
   return (
-    <button type="button" role="menuitem" className={"w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-snappy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand)] " + (danger ? "text-red-600 hover:bg-red-50" : "hover:bg-[color:var(--canvas)]")} onClick={onClick}>
+    <button type="button" role="menuitem" className={"w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-snappy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand)] " + (danger ? "text-[color:var(--danger)] hover:bg-[color:var(--danger-soft)]" : "hover:bg-[color:var(--canvas)]")} onClick={onClick}>
       <Icon name={icon} /><span>{label}</span>
     </button>
   );

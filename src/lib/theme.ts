@@ -9,6 +9,7 @@ export function applyTheme(mode: ThemeMode) {
         : "light"
       : mode;
   root.classList.toggle("dark", resolved === "dark");
+  root.classList.toggle("light", resolved === "light");
   root.style.colorScheme = resolved;
 }
 

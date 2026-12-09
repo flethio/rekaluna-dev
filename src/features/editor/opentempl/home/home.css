@@ -74,16 +74,16 @@
 
 /* ---------- hero ---------- */
 
-/* A poster in cobalt: the sentence on top, the facts in columns at the foot,
+/* A poster in Rekaluna red: the sentence on top, the facts in columns at the foot,
    the twelve column grid left visible. It runs under the sticky top bar. */
 .editor-app-frame .hero {
-  --blue: #2131f5;
+  --hero-red: #cf2d3a;
   --on: #f6f5f0;
   position: relative;
   display: flex;
   min-height: max(640px, min(100svh, 980px));
   margin-top: -64px;
-  background: var(--blue);
+  background: var(--hero-red);
   color: var(--on);
 }
 .editor-app-frame .hero-in {
@@ -219,7 +219,7 @@
   width: 10px;
   height: 10px;
   background: #fff;
-  border: 1.5px solid var(--blue);
+  border: 1.5px solid var(--hero-red);
 }
 .editor-app-frame .bloom-pick .tl {
   left: -12px;
@@ -362,14 +362,14 @@
   font-size: 13px;
 }
 
-/* The top bar turns clear over the blue. */
-/* Over the hero the bar takes the hero's own blue, so it is solid without a visible edge. */
+/* The top bar turns clear over the red. */
+/* Over the hero the bar takes the hero's own red, so it is solid without a visible edge. */
 .editor-app-frame .home-top.is-on-hero {
   --ink: #fff;
   --ink-2: rgba(255, 255, 255, 0.82);
   --line: rgba(255, 255, 255, 0.4);
   --hover: rgba(255, 255, 255, 0.14);
-  background: #2131f5;
+  background: #cf2d3a;
   box-shadow: none;
 }
 .editor-app-frame .home-top.is-on-hero .btn-outline {
@@ -728,7 +728,7 @@
   color: var(--ink);
 }
 
-/* On the blue bar the primary button turns white, so it is never blue on blue. */
+/* On the red bar the primary button turns white, so it is never red on red. */
 .editor-app-frame .home-top.is-on-hero .btn-primary {
   color: #0c0c0e;
   background: #fff;
@@ -774,7 +774,7 @@
   box-shadow: 0 1px 0 var(--line-2);
 }
 .editor-app-frame .home-top.is-on-hero .home-sheet {
-  background: #2131f5;
+  background: #cf2d3a;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .editor-app-frame .home-sheet a,

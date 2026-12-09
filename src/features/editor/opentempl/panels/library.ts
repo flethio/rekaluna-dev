@@ -6,7 +6,7 @@ import { assetFromUrl } from '../io/upload';
 import type { Point } from '../lib/geom';
 import { unionRects, aabb } from '../lib/geom';
 import { track } from '../stats/client';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
 // Items in side panels are draggable onto pages and clickable to add. They are
 // described as plain data so drag and drop can carry them in dataTransfer.
@@ -61,7 +61,7 @@ export function addLibraryItem(editor: Editor, item: LibraryItem, at?: Point, ov
     case 'shape': {
       const wide: Partial<Record<string, [number, number]>> = { pill: [360, 140], halfcircle: [320, 160], ticket: [360, 200], speech: [320, 260], arch: [240, 320], arrow: [320, 200], chevron: [300, 200] };
       const [w, h] = wide[item.shape] ?? [240, 240];
-      const s = makeShape(item.shape, { w, h, fill: { type: 'solid', color: item.color ?? COBALT } });
+      const s = makeShape(item.shape, { w, h, fill: { type: 'solid', color: item.color ?? REKALUNA_RED } });
       editor.add([editor.fitToPage(s, 0.3)], { at });
       break;
     }

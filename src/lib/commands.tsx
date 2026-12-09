@@ -277,7 +277,7 @@ export function CommandProvider({
                     setOpen(false);
                   }}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm text-left transition-snappy ${
-                    i === active ? "bg-[rgba(156,28,38,0.08)]" : "hover:bg-[rgba(26,26,27,0.04)]"
+                    i === active ? "bg-[color:var(--brand-soft)]" : "hover:bg-[color:var(--hover)]"
                   }`}
                 >
                   <span

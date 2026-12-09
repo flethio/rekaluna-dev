@@ -125,8 +125,9 @@ const messages = {
     itemsPerPage: "Photos per page", gapMm: "Gap (mm)", fitMode: "Image placement", sheetFit: "Fit (show full photo)", sheetCrop: "Crop to fill",
     cutLines: "Thin cutting borders", autoRotate: "Auto-rotate each photo", moveUp: "Move up", moveDown: "Move down", removePhoto: "Remove photo",
     addPhotos: "Add photos", dropPhotos: "Drop photos here or browse files.", photoSheetEmpty: "Add photos to preview the print pages.",
-    photoSheetLocalNote: "Image files only for now. Photos stay in this tab and are not uploaded or added to app backups. Your layout preferences are saved on this device.",
-    previousPage: "Previous page", nextPage: "Next page", photoSheetPrintNote: "For precise printing, choose Actual size / 100% and disable printer scaling. To export, choose Save as PDF in the print destination.",
+    photoSheetLocalNote: "Photos stay in this tab and are not uploaded or added to app backups. Your layout preferences are saved on this device.",
+    previousPage: "Previous page", nextPage: "Next page", photoSheetPrintNote: "Print at Actual size / 100% for precise dimensions. Photos stay on this device.",
+    backToQuickPrint: "Back to Quick Print", downloadPdf: "Download PDF", downloadJpg: "Download JPG / ZIP", sharePdf: "Share PDF", whiteBorder: "White border around each photo", exporting: "Preparing export…", exportFailed: "Could not export this sheet.", shareNotSupported: "Sharing is unavailable here. The PDF was downloaded instead.",
   
   },
   id: {
@@ -251,8 +252,9 @@ const messages = {
     itemsPerPage: "Foto per halaman", gapMm: "Jarak (mm)", fitMode: "Penempatan gambar", sheetFit: "Pas (foto utuh)", sheetCrop: "Potong hingga penuh",
     cutLines: "Garis potong tipis", autoRotate: "Putar foto otomatis", moveUp: "Naikkan", moveDown: "Turunkan", removePhoto: "Hapus foto",
     addPhotos: "Tambah foto", dropPhotos: "Letakkan foto di sini atau pilih berkas.", photoSheetEmpty: "Tambahkan foto untuk melihat pratinjau halaman.",
-    photoSheetLocalNote: "Untuk saat ini hanya berkas gambar. Foto hanya berada di tab ini dan tidak diunggah atau masuk ke cadangan aplikasi. Preferensi tata letak tersimpan di perangkat ini.",
-    previousPage: "Halaman sebelumnya", nextPage: "Halaman berikutnya", photoSheetPrintNote: "Untuk hasil presisi, pilih ukuran Aktual / 100% dan nonaktifkan penskalaan printer. Untuk ekspor, pilih Simpan sebagai PDF pada tujuan cetak.",
+    photoSheetLocalNote: "Foto tetap berada di tab ini dan tidak diunggah atau masuk ke cadangan aplikasi. Preferensi tata letak tersimpan di perangkat ini.",
+    previousPage: "Halaman sebelumnya", nextPage: "Halaman berikutnya", photoSheetPrintNote: "Cetak pada ukuran Aktual / 100% untuk dimensi yang tepat. Foto tetap di perangkat ini.",
+    backToQuickPrint: "Kembali ke Cetak Cepat", downloadPdf: "Unduh PDF", downloadJpg: "Unduh JPG / ZIP", sharePdf: "Bagikan PDF", whiteBorder: "Batas putih di setiap foto", exporting: "Menyiapkan ekspor…", exportFailed: "Lembar ini tidak dapat diekspor.", shareNotSupported: "Fitur berbagi tidak tersedia. PDF sudah diunduh sebagai gantinya.",
   
   },
 } as const;

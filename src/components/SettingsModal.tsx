@@ -147,8 +147,8 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
           <Row label={t("language")}>
             <div className="w-full">
               <div className="inline-flex rounded-lg border p-0.5 w-full md:w-auto" style={{ borderColor: "var(--line)" }}>
-                <button onClick={() => setLocale("en")} className={"flex-1 md:flex-none px-3 py-1.5 rounded-md text-xs font-medium transition-snappy " + (locale === "en" ? "bg-[color:var(--brand)] text-white" : "hover:bg-[rgba(26,26,27,0.04)]")}>{t("english")}</button>
-                <button onClick={() => setLocale("id")} className={"flex-1 md:flex-none px-3 py-1.5 rounded-md text-xs font-medium transition-snappy " + (locale === "id" ? "bg-[color:var(--brand)] text-white" : "hover:bg-[rgba(26,26,27,0.04)]")}>{t("indonesian")}</button>
+                <button onClick={() => setLocale("en")} className={"flex-1 md:flex-none px-3 py-1.5 rounded-md text-xs font-medium transition-snappy " + (locale === "en" ? "bg-[color:var(--brand)] text-white" : "hover:bg-[color:var(--hover)]")}>{t("english")}</button>
+                <button onClick={() => setLocale("id")} className={"flex-1 md:flex-none px-3 py-1.5 rounded-md text-xs font-medium transition-snappy " + (locale === "id" ? "bg-[color:var(--brand)] text-white" : "hover:bg-[color:var(--hover)]")}>{t("indonesian")}</button>
               </div>
               <div className="text-[11px] text-muted mt-1">{t("languageHint")}</div>
             </div>
@@ -238,7 +238,7 @@ function Segmented<T extends string>({
           key={o}
           onClick={() => onChange(o)}
           className={`flex-1 md:flex-none px-3 py-1.5 rounded-md text-xs font-medium capitalize transition-snappy inline-flex items-center justify-center gap-1.5 ${
-            value === o ? "bg-[color:var(--brand)] text-white" : "hover:bg-[rgba(26,26,27,0.04)]"
+            value === o ? "bg-[color:var(--brand)] text-white" : "hover:bg-[color:var(--hover)]"
           }`}
           style={{ textTransform: capitalize ? "capitalize" : undefined }}
         >

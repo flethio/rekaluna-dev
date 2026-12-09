@@ -140,7 +140,7 @@ export default function WorkspacePage() {
                         storage.addRecent({ kind: "resource", label: f.label });
                       }
                     }}
-                    className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm hover:bg-[rgba(26,26,27,0.04)] transition-snappy text-left"
+                    className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm hover:bg-[color:var(--hover)] transition-snappy text-left"
                   >
                     <span
                       className="w-8 h-8 rounded-lg flex items-center justify-center text-white"

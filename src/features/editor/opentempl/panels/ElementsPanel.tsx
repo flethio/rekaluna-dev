@@ -7,7 +7,7 @@ import { makeChart, makeImage, makeLine, makeQr, makeShape, makeTable } from '..
 import type { ChartElement, Element, LineElement, ShapeKind } from '../doc/types';
 import { Icon } from '../ui/icons';
 import { STICKERS } from './stickers';
-import { COBALT } from '../doc/colors';
+import { REKALUNA_RED } from '../doc/colors';
 
 // Collage layouts as fractions of a square: [x, y, w, h].
 const GRIDS: [number, number, number, number][][] = [
@@ -105,7 +105,7 @@ function DeviceGlyph({ d }: { d: Device }) {
   );
 }
 
-const SHAPE_COLORS = [COBALT, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0B0B0D', '#9AA2EA', '#0AA0FF'];
+const SHAPE_COLORS = [REKALUNA_RED, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0B0B0D', '#9AA2EA', '#0AA0FF'];
 
 export default function ElementsPanel() {
   const editor = useEditor();
@@ -279,7 +279,7 @@ function ShapeGlyph({ kind, color }: { kind: ShapeKind; color: string }) {
 }
 
 function ChartGlyph({ kind }: { kind: ChartElement['kind'] }) {
-  const c = COBALT;
+  const c = REKALUNA_RED;
   const r = '#FF4B39';
   return (
     <svg viewBox="0 0 40 40">

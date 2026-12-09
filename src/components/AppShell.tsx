@@ -43,11 +43,11 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-full flex flex-col">
+    <div className="app-shell min-h-screen flex flex-col">
       {/* Desktop layout */}
-      <div className="hidden md:flex min-h-screen">
+      <div className="app-desktop hidden md:flex min-h-screen">
         {/* Sidebar */}
-        <aside className="w-60 shrink-0 border-r flex flex-col" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <aside className="app-sidebar w-60 shrink-0 border-r flex flex-col" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
           <div className="px-5 py-5 flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold" style={{ background: "var(--brand)" }}>
               <Icon name="print" />
@@ -69,8 +69,8 @@ export function AppShell({
                       clsx(
                         "flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-snappy",
                         isActive
-                          ? "bg-[rgba(156,28,38,0.08)] text-[color:var(--brand)] font-semibold"
-                          : "hover:bg-[rgba(26,26,27,0.04)]"
+                          ? "bg-[color:var(--brand-soft)] text-[color:var(--brand)] font-semibold"
+                          : "hover:bg-[color:var(--hover)]"
                       )
                     }
                   >
@@ -83,7 +83,7 @@ export function AppShell({
             <div className="px-2 pt-5 pb-1 label">{t("quick")}</div>
             <button
               onClick={() => palette.open()}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-[rgba(26,26,27,0.04)] text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-[color:var(--hover)] text-left"
             >
               <Icon name="magnifying-glass" />
               <span className="flex-1">{t("searchCommands")}</span>
@@ -93,7 +93,7 @@ export function AppShell({
           <div className="p-3 border-t" style={{ borderColor: "var(--line)" }}>
             <button
               onClick={() => onOpenModal("settings")}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-[rgba(26,26,27,0.04)]"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm hover:bg-[color:var(--hover)]"
             >
               <Icon name="gear" />
               {t("settings")}
@@ -107,11 +107,11 @@ export function AppShell({
         {/* Main */}
         <div className="flex-1 flex flex-col min-w-0">
           <header
-            className="h-14 px-6 border-b flex items-center gap-3 sticky top-0 z-20"
+            className="app-topbar h-14 px-6 border-b flex items-center gap-3 sticky top-0 z-20"
             style={{ borderColor: "var(--line)", background: "color-mix(in srgb, var(--canvas) 85%, transparent)", backdropFilter: "blur(8px)" }}
           >
             <div className="flex items-center gap-2 text-sm">
-              <span className="text-muted">{currentTitle}</span>
+              <span className="font-medium text-[color:var(--ink)]">{currentTitle}</span>
             </div>
             <div className="flex-1" />
             <button
@@ -138,7 +138,7 @@ export function AppShell({
               <Icon name="gear" />
             </button>
           </header>
-          <main className="flex-1 px-6 py-6" key={loc.pathname}>
+          <main className="app-main flex-1 px-6 py-6" key={loc.pathname}>
             {children}
           </main>
         </div>
@@ -146,7 +146,7 @@ export function AppShell({
 
       {/* Mobile layout */}
       <div className="md:hidden flex flex-col min-h-screen pb-[calc(4.25rem+env(safe-area-inset-bottom))]">
-        <header className="h-14 px-4 border-b flex items-center gap-3 sticky top-0 z-20" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
+        <header className="app-mobile-topbar h-14 px-4 border-b flex items-center gap-3 sticky top-0 z-20" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
           <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold" style={{ background: "var(--brand)" }}>
             <Icon name="print" />
           </div>
@@ -179,7 +179,7 @@ export function AppShell({
             <Icon name="gear" />
           </button>
         </header>
-        <main className="flex-1 px-4 py-4" key={loc.pathname + ":m"}>
+        <main className="app-mobile-main flex-1 px-4 py-4" key={loc.pathname + ":m"}>
           {children}
         </main>
 
@@ -207,7 +207,7 @@ export function AppShell({
 
         {/* Bottom nav */}
         <nav
-          className="fixed bottom-0 inset-x-0 z-30 border-t flex items-stretch"
+          className="app-bottom-nav fixed bottom-0 inset-x-0 z-30 border-t flex items-stretch"
           style={{ borderColor: "var(--line)", background: "var(--surface)", paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           {[

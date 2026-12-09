@@ -331,7 +331,7 @@ export default function PriceDeskPage() {
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                       <div className="flex items-center border rounded-md text-xs" style={{ borderColor: "var(--line)" }}>
-                        <button className="w-7 h-7 flex items-center justify-center hover:bg-[rgba(26,26,27,0.04)]" onClick={() => updateQty(it.id, -1)}><Icon name="minus" size="2xs" /></button>
+                        <button className="w-7 h-7 flex items-center justify-center hover:bg-[color:var(--hover)]" onClick={() => updateQty(it.id, -1)}><Icon name="minus" size="2xs" /></button>
                         <input
                           type="text"
                           inputMode="numeric"
@@ -339,7 +339,7 @@ export default function PriceDeskPage() {
                           value={it.qty}
                           onChange={(e) => setItemQty(it.id, Number(e.target.value.replace(/[^0-9]/g, "")))}
                         />
-                        <button className="w-7 h-7 flex items-center justify-center hover:bg-[rgba(26,26,27,0.04)]" onClick={() => updateQty(it.id, 1)}><Icon name="plus" size="2xs" /></button>
+                        <button className="w-7 h-7 flex items-center justify-center hover:bg-[color:var(--hover)]" onClick={() => updateQty(it.id, 1)}><Icon name="plus" size="2xs" /></button>
                       </div>
                       <span className="text-muted text-xs">×</span>
                       <div className="flex items-center gap-1">
@@ -352,7 +352,7 @@ export default function PriceDeskPage() {
                           onChange={(e) => setItemPrice(it.id, format.parse(e.target.value))}
                         />
                       </div>
-                      <button onClick={() => removeItem(it.id)} className="ml-auto text-muted hover:text-[color:#b42318] text-xs" title={t("remove")}>
+                      <button onClick={() => removeItem(it.id)} className="ml-auto text-muted hover:text-[color:var(--danger)] text-xs" title={t("remove")}>
                         <Icon name="trash" />
                       </button>
                     </div>
@@ -428,9 +428,9 @@ export default function PriceDeskPage() {
               background: cashGiven === 0
                 ? "color-mix(in srgb, var(--ink) 4%, transparent)"
                 : change >= 0
-                ? "rgba(22,163,74,0.10)"
-                : "rgba(180,35,24,0.10)",
-              color: cashGiven === 0 ? "var(--muted)" : change >= 0 ? "#15803d" : "#b42318",
+                ? "var(--success-soft)"
+                : "var(--danger-soft)",
+              color: cashGiven === 0 ? "var(--muted)" : change >= 0 ? "var(--success)" : "var(--danger)",
             }}
           >
             <div className="text-[11px] uppercase tracking-wide">
@@ -480,7 +480,7 @@ export default function PriceDeskPage() {
                     {formatCalculatorNumber(calculatorResult.value)}
                   </output>
                 ) : calculatorResult.error ? (
-                  <span className="text-xs text-red-600">{t("calculatorInvalid")}</span>
+                  <span className="text-xs text-[color:var(--danger)]">{t("calculatorInvalid")}</span>
                 ) : (
                   <span className="text-xs text-muted">{t("calculatorHint")}</span>
                 )}
@@ -505,7 +505,7 @@ export default function PriceDeskPage() {
                       : ["÷", "×", "-", "+", "(", ")"].includes(key)
                         ? "text-[color:var(--brand)] border-[color:var(--line)] hover:bg-[color:var(--canvas)]"
                         : key === "C"
-                          ? "text-red-600 border-[color:var(--line)] hover:bg-[color:var(--canvas)]"
+                          ? "text-[color:var(--danger)] border-[color:var(--line)] hover:bg-[color:var(--canvas)]"
                           : "border-[color:var(--line)] hover:bg-[color:var(--canvas)]"
                   )}
                 >

@@ -35,10 +35,10 @@
   --line-2: #ebebef;
   --hover: #f2f2f5;
   --press: #e8e8ee;
-  --cobalt: #2131f5;
-  --cobalt-2: #1a28d6;
-  --cobalt-soft: #e5e7ff;
-  --sky: #0aa0ff;
+  --cobalt: #cf2d3a;
+  --cobalt-2: #ad202b;
+  --cobalt-soft: #f9e3e5;
+  --sky: #cf2d3a;
   --tomato: #ff4b39;
   --lilac: #9aa2ea;
   --lemon: #ffe600;
@@ -70,7 +70,7 @@ html[data-theme='dark'] .editor-app-frame {
   --line-2: #26262d;
   --hover: #2a2a31;
   --press: #34343c;
-  --cobalt-soft: rgba(91, 105, 255, 0.24);
+  --cobalt-soft: rgba(240, 100, 105, 0.24);
   --shadow-2: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
   --shadow-3: 0 24px 64px -12px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
@@ -174,7 +174,7 @@ html[data-theme='dark'] .editor-app-frame .page-head .name:hover {
   background: var(--cobalt-2);
 }
 .editor-app-frame .btn-primary:active {
-  background: #1820b8;
+  background: #921c27;
 }
 .editor-app-frame .btn-ink {
   background: var(--ink);
@@ -673,8 +673,8 @@ html[data-theme='dark'] .editor-app-frame .page-head .name:hover {
 .editor-app-frame .page-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(33, 49, 245, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(33, 49, 245, 0.12) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(207, 45, 58, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 45, 58, 0.16) 1px, transparent 1px);
 }
 .editor-app-frame .add-page {
   display: flex;
@@ -708,7 +708,7 @@ html[data-theme='dark'] .editor-app-frame .page-head .name:hover {
   transform-origin: center;
 }
 .editor-app-frame .selection.is-group {
-  box-shadow: 0 0 0 1.5px var(--cobalt), 0 0 0 4px rgba(33, 49, 245, 0.12);
+  box-shadow: 0 0 0 1.5px var(--cobalt), 0 0 0 4px rgba(207, 45, 58, 0.16);
 }
 .editor-app-frame .selection.is-locked {
   box-shadow: 0 0 0 1.5px var(--ink-3);
@@ -888,7 +888,7 @@ html[data-theme='dark'] .editor-app-frame .page-head .name:hover {
 }
 .editor-app-frame .marquee {
   position: absolute;
-  background: rgba(33, 49, 245, 0.06);
+  background: rgba(207, 45, 58, 0.08);
   box-shadow: 0 0 0 1px var(--cobalt);
 }
 .editor-app-frame .guide {
@@ -960,7 +960,7 @@ html[data-theme='dark'] .editor-app-frame .page-head .name:hover {
   user-select: text;
 }
 .editor-app-frame .text-editor::selection {
-  background: rgba(33, 49, 245, 0.24);
+  background: rgba(207, 45, 58, 0.24);
 }
 
 .editor-app-frame .crop-stage {
