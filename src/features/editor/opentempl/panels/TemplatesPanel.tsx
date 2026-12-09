@@ -4,7 +4,7 @@ import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
 import { TEMPLATES, type Template } from '../templates';
 import { TemplatePreview } from '../templates/Preview';
-import { resizeSnapshot } from './ResizePanel';
+import { resizeSnapshot } from './resizeModel';
 import { Search } from './controls';
 import { ensureFont } from '../fonts/fonts';
 import { Icon } from '../ui/icons';

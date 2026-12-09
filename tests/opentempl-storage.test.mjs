@@ -117,6 +117,27 @@ test('design deletion removes local assets even when the index is stale', async 
   }
 });
 
+test('bulk design deletion removes each local asset set and notifies once', async () => {
+  const ids = await Promise.all([
+    storage.createDesign({ meta: { title: 'Bulk delete one' } }),
+    storage.createDesign({ meta: { title: 'Bulk delete two' } }),
+  ]);
+  const assetKeys = ids.map((id) => `opentempl-design-asset:${id}:bulk-test`);
+  for (const key of assetKeys) await database.db.set('media', key, new Blob(['asset']));
+  let notifications = 0;
+  const unsubscribe = storage.onDesignsChange(() => notifications++);
+  try {
+    await storage.deleteDesigns(ids);
+    const remaining = await storage.listDesigns();
+    assert.equal(ids.some((id) => remaining.some((entry) => entry.id === id)), false);
+    for (const key of assetKeys) assert.equal(await database.db.get('media', key), undefined);
+    assert.equal(notifications, 1);
+  } finally {
+    unsubscribe();
+    await storage.deleteDesigns(ids);
+  }
+});
+
 test('legacy TAVLA1 and TAVLA2 files remain readable', () => {
   const encoder = new TextEncoder();
   const update = new Uint8Array([9, 8, 7]);

@@ -5,6 +5,7 @@ import { useStorage } from "../lib/storage-hooks";
 import { storage, uid, type ResourceLink } from "../lib/storage";
 import { useToast } from "../lib/toast";
 import { Modal } from "../components/Modal";
+import { PageHeader } from "../components/PageHeader";
 import { useI18n } from "../lib/i18n";
 import { QUICK_PRINT_PATH } from "../lib/routes";
 import { usePageMotion, useScrollReveal } from "../lib/motion";
@@ -76,16 +77,17 @@ export default function ResourcesPage() {
   }, []);
 
   return (
-    <div ref={contentRef} className="max-w-6xl mx-auto space-y-5">
-      <div className="flex items-end justify-between gap-3 flex-wrap">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("resourceCenter")}</h1>
-          <p className="text-sm text-muted mt-1">{t("resourceDescription")}</p>
-        </div>
-        <button className="btn btn-primary" onClick={() => setAddOpen(true)}>
-          <Icon name="plus" /> {t("addResource")}
-        </button>
-      </div>
+    <div ref={contentRef} className="app-page max-w-6xl mx-auto space-y-5">
+      <PageHeader
+        icon="folder"
+        title={t("resourceCenter")}
+        description={t("resourceDescription")}
+        actions={
+          <button className="btn btn-primary" onClick={() => setAddOpen(true)}>
+            <Icon name="plus" /> {t("addResource")}
+          </button>
+        }
+      />
 
       <section className="card p-4 md:p-5 flex flex-wrap items-center gap-3">
         <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--brand) 10%, transparent)", color: "var(--brand)" }}>

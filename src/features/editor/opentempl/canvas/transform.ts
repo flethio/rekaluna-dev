@@ -119,7 +119,8 @@ function recrop(start: ImageElement, box: Rect, handle: Handle, size: { width: n
 
 // Scale a group of elements uniformly inside their union box.
 export function scaleGroup(starts: Element[], from: Rect, to: Rect): Record<string, Partial<Element>> {
-  const s = to.w / from.w;
+  const rawScale = from.w > 0 ? to.w / from.w : from.h > 0 ? to.h / from.h : 1;
+  const s = Math.max(0.02, Number.isFinite(rawScale) ? rawScale : 1);
   const out: Record<string, Partial<Element>> = {};
   for (const el of starts) {
     const patch: Partial<Element> & Record<string, unknown> = {
@@ -128,8 +129,32 @@ export function scaleGroup(starts: Element[], from: Rect, to: Rect): Record<stri
       w: el.w * s,
       h: el.h * s,
     };
+    if (el.shadow) {
+      patch.shadow = {
+        ...el.shadow,
+        x: el.shadow.x * s,
+        y: el.shadow.y * s,
+        blur: el.shadow.blur * s,
+      };
+    }
+    if (el.blur !== undefined) patch.blur = el.blur * s;
     if (el.type === 'text') patch.fontSize = round2(el.fontSize * s);
     if (el.type === 'line') patch.width = Math.max(0.5, round2(el.width * s));
+    if (el.type === 'shape') {
+      patch.radius = el.radius * s;
+      if (el.stroke) patch.stroke = { ...el.stroke, width: el.stroke.width * s };
+      if (el.fill.type === 'pattern') patch.fill = { ...el.fill, scale: el.fill.scale * s };
+    }
+    if (el.type === 'image') {
+      patch.radius = el.radius * s;
+      if (el.border) patch.border = { ...el.border, width: el.border.width * s };
+    }
+    if (el.type === 'table') {
+      patch.fontSize = round2(el.fontSize * s);
+      patch.radius = el.radius * s;
+    }
+    if (el.type === 'video') patch.radius = el.radius * s;
+    if (el.type === 'draw') patch.paths = el.paths.map((path) => ({ ...path, width: path.width * s }));
     out[el.id] = patch;
   }
   return out;

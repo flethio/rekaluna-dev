@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Icon } from "../lib/icons";
+import { PageHeader } from "../components/PageHeader";
 import { usePageMotion } from "../lib/motion";
 import { useToast } from "../lib/toast";
 import { useI18n } from "../lib/i18n";
@@ -12,16 +13,10 @@ export default function SupportPage() {
   usePageMotion(pageRef, "support");
 
   return (
-    <div ref={pageRef} className="max-w-3xl mx-auto">
-      <div className="card p-6 md:p-10 text-center motion-enter">
-        <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-white mb-4" style={{ background: "var(--brand)" }}>
-          <Icon name="heart" size="lg" />
-        </div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("supportTitle")}</h1>
-        <p className="mt-3 text-sm md:text-base text-muted leading-relaxed max-w-xl mx-auto">
-{t("supportIntro")}
-        </p>
-        <p className="mt-2 text-sm md:text-base text-muted leading-relaxed max-w-xl mx-auto">
+    <div ref={pageRef} className="app-page max-w-6xl mx-auto space-y-5">
+      <PageHeader icon="heart" title={t("supportTitle")} description={t("supportIntro")} />
+      <div className="card max-w-3xl w-full mx-auto p-6 md:p-10 text-center">
+        <p className="text-sm md:text-base text-muted leading-relaxed max-w-xl mx-auto">
 {t("supportNoObligation")}<br />{t("thankYou")}
         </p>
 

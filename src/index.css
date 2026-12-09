@@ -367,3 +367,63 @@ input[type="range"] {
 
   .interactive-card:hover { transform: none; }
 }
+
+/* One consistent title/action row across the workspace tools and info pages. */
+.app-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.app-page-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.app-page-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 13px;
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.app-page-heading {
+  min-width: 0;
+}
+.app-page-heading h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.app-page-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.app-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .app-page-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .app-page-actions {
+    justify-content: flex-start;
+  }
+}

@@ -442,6 +442,29 @@
   background: transparent;
   min-width: 0;
 }
+.editor-app-frame .home-design-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.editor-app-frame .design-bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -2px 0 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.editor-app-frame .design-bulk-count {
+  margin-right: 4px;
+  white-space: nowrap;
+  font-size: 13px;
+}
 
 .editor-app-frame .design-grid {
   display: grid;
@@ -450,6 +473,36 @@
 }
 .editor-app-frame .design-card {
   min-width: 0;
+}
+.editor-app-frame .design-thumb-wrap {
+  position: relative;
+  border-radius: var(--r-3);
+}
+.editor-app-frame .design-card.is-selected .design-thumb {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.editor-app-frame .design-select {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--sheet);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--line);
+}
+.editor-app-frame .design-select:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 0 0 1.5px var(--accent);
+}
+.editor-app-frame .design-select.is-selected {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 0 0 1px var(--accent);
 }
 .editor-app-frame .design-thumb {
   position: relative;
@@ -902,4 +955,21 @@
 }
 .editor-app-frame .home-foot-link:hover {
   color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .editor-app-frame .home-section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .editor-app-frame .home-design-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .editor-app-frame .home-search {
+    width: min(100%, 360px);
+  }
+  .editor-app-frame .design-bulk-actions > button {
+    flex: 1 1 auto;
+  }
 }

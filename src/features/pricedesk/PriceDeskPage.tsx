@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PageHeader } from "../../components/PageHeader";
 import { Icon } from "../../lib/icons";
 import { format, storage, uid, type TransactionItem, type Service } from "../../lib/storage";
 import { useStorage } from "../../lib/storage-hooks";
@@ -191,25 +192,26 @@ export default function PriceDeskPage() {
   // Keyboard: numeric quick money via Numpad numbers mapped via Shift? Too complex. Skip.
 
   return (
-    <div ref={pageRef} className="max-w-6xl mx-auto">
-      <div className="flex items-end justify-between mb-5 gap-3 flex-wrap motion-enter">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("priceDesk")}</h1>
-          <p className="text-sm text-muted mt-1">{t("priceSubtitle")}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setFastMoneyMode((v) => !v)}
-            className={`btn ${fastMoneyMode ? "btn-primary" : "btn-secondary"}`}
-            title={t("cashMode")}
-          >
-            <Icon name="cash" /> {fastMoneyMode ? t("cashModeOn") : t("cashMode")}
-          </button>
-          <button onClick={() => setEditServices((v) => !v)} className="btn btn-secondary">
-            <Icon name={editServices ? "check" : "edit"} /> {editServices ? t("done") : t("editServices")}
-          </button>
-        </div>
-      </div>
+    <div ref={pageRef} className="app-page max-w-6xl mx-auto space-y-5">
+      <PageHeader
+        icon="calculator"
+        title={t("priceDesk")}
+        description={t("priceSubtitle")}
+        actions={
+          <>
+            <button
+              onClick={() => setFastMoneyMode((v) => !v)}
+              className={`btn ${fastMoneyMode ? "btn-primary" : "btn-secondary"}`}
+              title={t("cashMode")}
+            >
+              <Icon name="cash" /> {fastMoneyMode ? t("cashModeOn") : t("cashMode")}
+            </button>
+            <button onClick={() => setEditServices((v) => !v)} className="btn btn-secondary">
+              <Icon name={editServices ? "check" : "edit"} /> {editServices ? t("done") : t("editServices")}
+            </button>
+          </>
+        }
+      />
 
       <div className="grid md:grid-cols-[340px_1fr_300px] gap-4">
         {/* Services / Quick money */}

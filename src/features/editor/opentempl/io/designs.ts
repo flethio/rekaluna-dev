@@ -188,12 +188,22 @@ export async function openDesign(id: string): Promise<OpenDesign | null> {
   };
 }
 
-export async function deleteDesign(id: string) {
-  await removeStoredAssets(id);
-  await db.del('designs', id);
-  await db.del('thumbs', id);
-  indexedDB.deleteDatabase(dbName(id));
+export async function deleteDesigns(ids: readonly string[]) {
+  const unique = [...new Set(ids.filter((id) => id.length > 0))];
+  if (!unique.length) return;
+  const results = await Promise.allSettled(unique.map(async (id) => {
+    await removeStoredAssets(id);
+    await db.del('designs', id);
+    await db.del('thumbs', id);
+    indexedDB.deleteDatabase(dbName(id));
+  }));
   notify();
+  const failure = results.find((result) => result.status === 'rejected');
+  if (failure?.status === 'rejected') throw failure.reason;
+}
+
+export async function deleteDesign(id: string) {
+  await deleteDesigns([id]);
 }
 
 export async function duplicateDesign(id: string): Promise<string | null> {

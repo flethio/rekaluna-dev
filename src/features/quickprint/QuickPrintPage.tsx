@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
+import { PageHeader } from "../../components/PageHeader";
 import { Icon } from "../../lib/icons";
 import { useStorage } from "../../lib/storage-hooks";
 import { storage, uid } from "../../lib/storage";
@@ -947,28 +948,29 @@ export default function QuickPrintPage() {
   const transferableImages = objects.filter((item) => item.src && (!transferSelection.size || transferSelection.has(item.id)));
 
   return (
-    <div ref={pageRef} className="max-w-[1500px] mx-auto">
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{t("qpTitle")}</h1>
-          <p className="text-sm text-muted mt-1">{t("qpSubtitle")} <span className="kbd ml-1">Ctrl V</span></p>
-        </div>
-        <div className="flex flex-wrap gap-2 no-print">
-          <button className="btn btn-secondary" onClick={undo} disabled={!undoStack.current.length}><Icon name="undo" /> {t("undo")}</button>
-          <button className="btn btn-secondary" onClick={redo} disabled={!redoStack.current.length}><Icon name="rotate-right" /> {t("redo")}</button>
-          <button
-            className="btn btn-secondary"
-            onClick={() => {
-              queueEditorTransfer(transferableImages.map((item) => ({ src: item.src!, name: item.name })));
-              navigate("/editor");
-            }}
-            disabled={!transferableImages.length}
-            title={t("editInEditor")}
-          ><Icon name="edit" /> {t("editInEditor")}</button>
-          <button className="btn btn-secondary" onClick={handleClear} disabled={!objectCount}><Icon name="trash" /> {t("clearSheet")}</button>
-          <button className="btn btn-primary" onClick={() => void printSheet()} disabled={!objectCount}><Icon name="print" /> {t("printSheet")}</button>
-        </div>
-      </div>
+    <div ref={pageRef} className="app-page max-w-6xl mx-auto space-y-4">
+      <PageHeader
+        icon="print"
+        title={t("qpTitle")}
+        description={<>{t("qpSubtitle")} <span className="kbd ml-1">Ctrl V</span></>}
+        actions={
+          <div className="flex flex-wrap gap-2 no-print">
+            <button className="btn btn-secondary" onClick={undo} disabled={!undoStack.current.length}><Icon name="undo" /> {t("undo")}</button>
+            <button className="btn btn-secondary" onClick={redo} disabled={!redoStack.current.length}><Icon name="rotate-right" /> {t("redo")}</button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => {
+                queueEditorTransfer(transferableImages.map((item) => ({ src: item.src!, name: item.name })));
+                navigate("/editor");
+              }}
+              disabled={!transferableImages.length}
+              title={t("editInEditor")}
+            ><Icon name="edit" /> {t("editInEditor")}</button>
+            <button className="btn btn-secondary" onClick={handleClear} disabled={!objectCount}><Icon name="trash" /> {t("clearSheet")}</button>
+            <button className="btn btn-primary" onClick={() => void printSheet()} disabled={!objectCount}><Icon name="print" /> {t("printSheet")}</button>
+          </div>
+        }
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
         <section className="card p-3 md:p-4 min-w-0">
