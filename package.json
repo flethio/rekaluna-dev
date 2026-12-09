@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test:photo-sheet": "node --test tests/photo-sheet-pdf.test.mjs",
     "test:opentempl-routing": "node --test tests/opentempl-routing.test.mjs",
+    "test:opentempl-print": "node --test tests/opentempl-print.test.mjs",
     "test:opentempl-storage": "node --test tests/opentempl-storage.test.mjs",
     "test:opentempl-style-scope": "node --test tests/opentempl-style-scope.test.mjs"
   },

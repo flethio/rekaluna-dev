@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { Wordmark } from '../ui/Logo';
 import { Credit, GitHubLink } from '../ui/Credit';
 import { byScore, loadTemplateIndex, thumbUrl, type TemplateIndex } from '../templates/packs';
+import { QUICK_PRINT_PATH } from '../../../../lib/routes';
 
 // Start a design: every size, a custom size, templates for the chosen kind of thing,
 // and what the editor can do. The Canva "Create a design" step, as a calm page.
@@ -69,10 +70,11 @@ export function Start() {
   return (
     <div className="home start">
       <header className="home-top">
-        <Link className="home-brand" to="/" aria-label="Rekaluna workspace">
+        <Link className="home-brand" to="/editor" aria-label="Rekaluna editor home">
           <Wordmark size={21} />
         </Link>
         <nav className="home-nav">
+          <Link to={QUICK_PRINT_PATH}>Quick Print</Link>
           <Link to="/editor">All designs</Link>
           <Link to="/editor/templates">Templates</Link>
         </nav>

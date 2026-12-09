@@ -10,6 +10,7 @@ import { duplicateDesign, importDesign, deleteDesign } from '../io/designs';
 import { pickFiles, importFiles } from '../io/upload';
 import { saveVersion } from '../io/versions';
 import { isDark, toggleTheme } from '../ui/theme';
+import { EDITOR_PATH, QUICK_PRINT_PATH } from '../../../../lib/routes';
 
 // On a phone the bar keeps only what fits; the rest moves into the File menu.
 function useNarrow() {
@@ -36,7 +37,7 @@ export function TopBar() {
 
   const present = () => editor.ui.set({ presenting: true, presentStart: editor.s.pageOrder.indexOf(editor.state.activePageId ?? '') });
   const fileItems: MenuItem[] = [
-    { label: 'Back to Rekaluna workspace', onClick: () => navigateToWorkspace('/') },
+    { label: 'Back to editor home', onClick: () => navigateToWorkspace(EDITOR_PATH) },
     { separator: true },
     ...(narrow
       ? [
@@ -67,6 +68,7 @@ export function TopBar() {
       },
     },
     { label: 'Upload photos or videos', icon: 'upload', onClick: async () => importFiles(editor, await pickFiles()) },
+    { label: 'Quick Print photos', icon: 'print', onClick: () => navigateToWorkspace(QUICK_PRINT_PATH) },
     {
       label: 'Import a PDF with editable text',
       icon: 'file',
@@ -133,7 +135,7 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <button className="mark" onClick={() => navigateToWorkspace('/')} title="Back to Rekaluna workspace" aria-label="Back to Rekaluna workspace">
+      <button className="mark" onClick={() => navigateToWorkspace(EDITOR_PATH)} title="Back to editor home" aria-label="Back to editor home">
         <Mark size={30} />
       </button>
       <button className="btn" onClick={file.toggle}>

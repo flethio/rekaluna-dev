@@ -5,6 +5,7 @@ import { storage } from "./storage";
 import { useI18n } from "./i18n";
 import { useOverlayMotion } from "./motion";
 import { useDialogAccessibility } from "./dialog-accessibility";
+import { EDITOR_PATH, QUICK_PRINT_PATH } from "./routes";
 
 export interface Command {
   id: string;
@@ -112,26 +113,26 @@ export function CommandProvider({
   const { t, locale } = useI18n();
   const requestSheetPrint = useCallback(() => {
     setOpen(false);
-    if (window.location.pathname === "/print") {
+    if (window.location.pathname === QUICK_PRINT_PATH) {
       window.dispatchEvent(new CustomEvent("rekaluna:print-sheet"));
       return;
     }
-    navigate("/print");
+    navigate(QUICK_PRINT_PATH);
   }, [navigate]);
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 
   // Register global commands + resources
   useEffect(() => {
     const builtins: Command[] = [
-      { id: "go-workspace", label: t("goWorkspace"), icon: "house", group: t("navigation"), run: (c) => c.navigate("/") },
-      { id: "go-print", label: t("openQuickPrint"), icon: "print", group: t("navigation"), keywords: ["print", "cetak", "image"], run: (c) => c.navigate("/print") },
+      { id: "go-workspace", label: t("goWorkspace"), icon: "house", group: t("navigation"), run: (c) => c.navigate(EDITOR_PATH) },
+      { id: "go-print", label: t("openQuickPrint"), icon: "print", group: t("navigation"), keywords: ["print", "cetak", "image"], run: (c) => c.navigate(QUICK_PRINT_PATH) },
       { id: "go-price", label: t("openPriceDesk"), icon: "calculator", group: t("navigation"), keywords: ["price", "harga", "cash"], run: (c) => c.navigate("/price") },
       { id: "go-resources", label: t("openResourceCenter"), icon: "folder", group: t("navigation"), keywords: ["resources", "driver", "pdf"], run: (c) => c.navigate("/resources") },
       { id: "go-support", label: t("openSupportDonate"), icon: "heart", group: t("navigation"), keywords: ["donate", "support"], run: (c) => c.navigate("/support") },
       { id: "go-about", label: t("aboutRekalunaCommand"), icon: "info", group: t("navigation"), run: (c) => c.navigate("/about") },
       { id: "open-settings", label: t("openSettings"), icon: "gear", group: t("appGroup"), keywords: ["settings", "preferences"], run: (c) => c.openModal("settings") },
       { id: "trigger-print", label: t("triggerPrintCommand"), icon: "print", group: t("quickActionsGroup"), run: requestSheetPrint },
-      { id: "paste-image", label: t("pasteImageCommand"), icon: "paste", group: t("quickActionsGroup"), keywords: ["clipboard", "paste"], run: (c) => c.navigate("/print") },
+      { id: "paste-image", label: t("pasteImageCommand"), icon: "paste", group: t("quickActionsGroup"), keywords: ["clipboard", "paste"], run: (c) => c.navigate(QUICK_PRINT_PATH) },
     ];
     const unsubs = builtins.map((b) => registry.register(b));
     return () => unsubs.forEach((u) => u());

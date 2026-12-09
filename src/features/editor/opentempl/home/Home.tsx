@@ -11,6 +11,7 @@ import { Menu, Popover, type MenuItem } from '../ui/Popover';
 import { TEMPLATES } from '../templates';
 import { TemplatePreview } from '../templates/Preview';
 import { blended, byScore, loadTemplateIndex, thumbUrl, type TemplateEntry, type TemplateIndex } from '../templates/packs';
+import { QUICK_PRINT_PATH } from '../../../../lib/routes';
 
 // Inside the desktop app the download page has nothing to offer.
 const DESKTOP_LINK = false;
@@ -131,7 +132,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
           <Wordmark size={21} />
         </Link>
         <nav className="home-nav">
-          <Link to="/">Rekaluna workspace</Link>
+          <Link to={QUICK_PRINT_PATH}>Quick Print</Link>
           <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>Templates</button>
           {DESKTOP_LINK ? <a href="/download">Desktop app</a> : null}
           <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>Your designs</button>
@@ -151,8 +152,8 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
         </button>
         {menu ? (
           <nav className="home-sheet" onClick={() => setMenu(false)}>
-            <Link to="/">Rekaluna workspace</Link>
-            <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>Templates</button>
+          <Link to={QUICK_PRINT_PATH}>Quick Print</Link>
+          <button onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>Templates</button>
               <button onClick={() => document.getElementById('your-designs')?.scrollIntoView({ behavior: 'smooth' })}>Your designs</button>
             <button onClick={openPicked}>Open a file</button>
             {DESKTOP_LINK ? <a href="/download">Desktop app</a> : null}
@@ -186,6 +187,9 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
                 <button className="hero-btn is-ghost" onClick={() => wallRef.current?.scrollIntoView({ behavior: 'smooth' })}>
                   Browse templates
                 </button>
+                <Link className="hero-btn is-ghost" to={QUICK_PRINT_PATH}>
+                  Quick Print
+                </Link>
               </div>
               {DESKTOP_LINK ? (
                 <a className="hero-desktop" href="/download">

@@ -3,12 +3,12 @@ import { Icon } from "../lib/icons";
 import { useCommandPalette } from "../lib/commands";
 import clsx from "clsx";
 import { useI18n } from "../lib/i18n";
+import { EDITOR_PATH, QUICK_PRINT_PATH } from "../lib/routes";
 import type { ReactNode } from "react";
 
 const NAV = [
-  { to: "/", label: "workspace", icon: "house" },
-  { to: "/print", label: "quickPrint", icon: "print" },
-  { to: "/editor", label: "editor", icon: "edit" },
+  { to: EDITOR_PATH, label: "editor", icon: "edit" },
+  { to: QUICK_PRINT_PATH, label: "quickPrint", icon: "print" },
   { to: "/price", label: "priceDesk", icon: "calculator" },
   { to: "/resources", label: "resources", icon: "folder" },
   { to: "/support", label: "support", icon: "heart" },
@@ -26,19 +26,20 @@ export function AppShell({
   const nav = useNavigate();
   const palette = useCommandPalette();
   const { t } = useI18n();
+  const currentPath = loc.pathname.replace(/\/+$/, "") || "/";
   const currentTitle =
-    t(NAV.find((n) => n.to === loc.pathname)?.label ?? "workspace");
-  const onQuickPrintPage = loc.pathname === "/print";
+    t(NAV.find((n) => n.to === currentPath)?.label ?? "editor");
+  const onQuickPrintPage = currentPath === QUICK_PRINT_PATH;
   const runPrimaryAction = () => {
     if (onQuickPrintPage) {
       window.dispatchEvent(new CustomEvent("rekaluna:print-sheet"));
       return;
     }
-    nav("/print");
+    nav(QUICK_PRINT_PATH);
   };
   const primaryActionLabel = onQuickPrintPage ? t("printSheet") : t("quickPrint");
 
-  if (loc.pathname === "/editor" || loc.pathname.startsWith("/editor/")) {
+  if (!onQuickPrintPage && (currentPath === EDITOR_PATH || currentPath.startsWith(`${EDITOR_PATH}/`))) {
     return <div className="editor-app-frame">{children}</div>;
   }
 
@@ -64,7 +65,7 @@ export function AppShell({
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
-                    end={n.to === "/"}
+                    end={n.to === EDITOR_PATH || n.to === QUICK_PRINT_PATH}
                     className={({ isActive }) =>
                       clsx(
                         "flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-snappy",
@@ -184,9 +185,9 @@ export function AppShell({
         </main>
 
         {/* FAB */}
-        {(loc.pathname === "/" || loc.pathname === "/price") && (
+        {currentPath === "/price" && (
           <button
-            onClick={() => nav("/print")}
+            onClick={() => nav(QUICK_PRINT_PATH)}
             className="fixed z-30 right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] w-14 h-14 rounded-full text-white shadow-pop flex items-center justify-center active:scale-95 transition-snappy"
             style={{ background: "var(--brand)" }}
             aria-label={t("quickPrint")}
@@ -194,7 +195,7 @@ export function AppShell({
             <Icon name="print" size="lg" />
           </button>
         )}
-        {loc.pathname === "/resources" && (
+        {currentPath === "/resources" && (
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("rekaluna:add-resource"))}
             className="fixed z-30 right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] w-14 h-14 rounded-full text-white shadow-pop flex items-center justify-center active:scale-95 transition-snappy"
@@ -211,13 +212,15 @@ export function AppShell({
           style={{ borderColor: "var(--line)", background: "var(--surface)", paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           {[
-            { to: "/", label: "home", icon: "house" },
-            { to: "/print", label: "print", icon: "print" },
+            { to: EDITOR_PATH, label: "home", icon: "house" },
+            { to: QUICK_PRINT_PATH, label: "print", icon: "print" },
             { to: "/price", label: "price", icon: "calculator" },
             { to: "/resources", label: "tools", icon: "folder" },
             { to: "/__more", label: "more", icon: "bars" },
           ].map((n) => {
-            const isActive = n.to === "/" ? loc.pathname === "/" : loc.pathname.startsWith(n.to);
+            const isActive = n.to === EDITOR_PATH || n.to === QUICK_PRINT_PATH
+              ? currentPath === n.to
+              : currentPath.startsWith(n.to);
             // "More" opens a sheet instead of navigating
             if (n.to === "/__more") {
               return (
@@ -235,7 +238,7 @@ export function AppShell({
               <NavLink
                 key={n.to}
                 to={n.to}
-                end={n.to === "/"}
+                end={n.to === EDITOR_PATH || n.to === QUICK_PRINT_PATH}
                 className={clsx(
                   "flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] transition-snappy",
                   isActive ? "text-[color:var(--brand)] font-semibold" : "text-muted"

@@ -4,6 +4,7 @@ import { useDoc } from '../editor/hooks';
 import { Icon } from '../ui/icons';
 import { useEscape } from '../ui/useEscape';
 import type { ExportFormat } from '../export/exporters';
+import { resolvePrintLayout, type PrintLayoutOptions, type PrintOrientation, type PrintPaper, type PrintScaling } from '../export/print-layout';
 import { track } from '../stats/client';
 
 const FORMATS: { id: ExportFormat; name: string; note: string }[] = [
@@ -24,6 +25,9 @@ export function ExportDialog() {
   const pagesMap = useDoc((s) => s.pages);
   const pageOrder = allPages.filter((id) => !pagesMap[id]?.hidden);
   const meta = useDoc((s) => s.meta);
+  const activePageId = editor.state.activePageId && pageOrder.includes(editor.state.activePageId)
+    ? editor.state.activePageId
+    : pageOrder[0];
   const [format, setFormat] = useState<ExportFormat>('png');
   const [scale, setScale] = useState(1);
   const [transparent, setTransparent] = useState(false);
@@ -31,19 +35,33 @@ export function ExportDialog() {
   const [pdfQuality, setPdfQuality] = useState<'standard' | 'print'>('standard');
   const [which, setWhich] = useState<'all' | 'current'>('all');
   const [bleed, setBleed] = useState(false);
+  const [printPaper, setPrintPaper] = useState<PrintPaper>('A4');
+  const [printOrientation, setPrintOrientation] = useState<PrintOrientation>('auto');
+  const [printScaling, setPrintScaling] = useState<PrintScaling>('fit');
+  const [printMargins, setPrintMargins] = useState(5);
+  const [autoRotate, setAutoRotate] = useState(true);
   const [busy, setBusy] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const selectedPageIds = which === 'current' ? (activePageId ? [activePageId] : []) : pageOrder;
+  const printOptions: PrintLayoutOptions = {
+    paper: printPaper,
+    orientation: printOrientation,
+    scaling: printScaling,
+    marginsMm: printMargins,
+    autoRotate,
+  };
+  const printLayout = resolvePrintLayout(meta.width, meta.height, printOptions);
   const close = () => !busy && editor.ui.set({ exportOpen: false });
   useEscape(close);
 
   const run = async () => {
     setError(null);
-    setBusy({ done: 0, total: 1 });
+    setBusy({ done: 0, total: Math.max(1, selectedPageIds.length) });
     try {
       const { exportDesign } = await import('../export/exporters');
       await exportDesign(editor.doc, {
         format,
-        pageIds: which === 'current' && editor.state.activePageId ? [editor.state.activePageId] : pageOrder,
+        pageIds: selectedPageIds,
         scale,
         transparent,
         quality,
@@ -55,6 +73,25 @@ export function ExportDialog() {
       track('export');
       editor.toast('Exported. Check your downloads.');
       editor.ui.set({ exportOpen: false });
+    } catch (e) {
+      setBusy(null);
+      setError(String((e as Error)?.message ?? e));
+    }
+  };
+
+  const printSelectedPages = async () => {
+    if (!selectedPageIds.length) {
+      setError('There are no visible pages to print.');
+      return;
+    }
+    setError(null);
+    setBusy({ done: 0, total: selectedPageIds.length });
+    try {
+      const { printDesign } = await import('../export/print');
+      await printDesign(editor.doc, selectedPageIds, printOptions, (done, total) => setBusy({ done, total }));
+      setBusy(null);
+      track('export');
+      editor.toast('Print dialog opened. Use the browser print settings to finish.');
     } catch (e) {
       setBusy(null);
       setError(String((e as Error)?.message ?? e));
@@ -96,19 +133,68 @@ export function ExportDialog() {
                   </button>
                 ))}
               </div>
-              {format !== 'tavla' ? (
-                <div className="row-between">
-                  <span className="label">Pages</span>
-                  <div className="seg" style={{ width: 240 }}>
-                    <button className={which === 'all' ? 'is-on' : ''} onClick={() => setWhich('all')}>
-                      All {pageOrder.length}
-                    </button>
-                    <button className={which === 'current' ? 'is-on' : ''} onClick={() => setWhich('current')}>
-                      Current page
-                    </button>
-                  </div>
+              <div className="row-between">
+                <span className="label">Pages</span>
+                <div className="seg" style={{ width: 240 }}>
+                  <button className={which === 'all' ? 'is-on' : ''} onClick={() => setWhich('all')}>
+                    All {pageOrder.length}
+                  </button>
+                  <button className={which === 'current' ? 'is-on' : ''} onClick={() => setWhich('current')}>
+                    Current page
+                  </button>
                 </div>
-              ) : null}
+              </div>
+              <section className="stack" style={{ gap: 12, padding: 14, border: '1px solid var(--line)', borderRadius: 12, background: 'var(--surface)' }}>
+                <div className="row-between">
+                  <span className="label">Print setup</span>
+                  <span className="hint tabular">{printLayout.pageWidthMm} × {printLayout.pageHeightMm} mm</span>
+                </div>
+                <div className="grid-2">
+                  <label className="stack" style={{ gap: 6 }}>
+                    <span className="hint">Paper size</span>
+                    <select className="field" value={printPaper} onChange={(event) => setPrintPaper(event.target.value as PrintPaper)}>
+                      <option value="design">Match design size</option>
+                      <option value="A3">A3 · 297 × 420 mm</option>
+                      <option value="A4">A4 · 210 × 297 mm</option>
+                      <option value="A5">A5 · 148 × 210 mm</option>
+                      <option value="Letter">US Letter · 8.5 × 11 in</option>
+                      <option value="Legal">US Legal · 8.5 × 14 in</option>
+                    </select>
+                  </label>
+                  <label className="stack" style={{ gap: 6 }}>
+                    <span className="hint">Orientation</span>
+                    <select className="field" value={printOrientation} onChange={(event) => setPrintOrientation(event.target.value as PrintOrientation)}>
+                      <option value="auto">Auto · {meta.width > meta.height ? 'landscape' : 'portrait'}</option>
+                      <option value="portrait">Portrait</option>
+                      <option value="landscape">Landscape</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="grid-2">
+                  <div>
+                    <span className="hint">Scaling</span>
+                    <div className="seg" style={{ marginTop: 6 }}>
+                      <button className={printScaling === 'fit' ? 'is-on' : ''} onClick={() => setPrintScaling('fit')}>Fit</button>
+                      <button className={printScaling === 'actual' ? 'is-on' : ''} onClick={() => setPrintScaling('actual')}>Actual size</button>
+                    </div>
+                  </div>
+                  <label className="stack" style={{ gap: 6 }}>
+                    <span className="hint">Safe margin</span>
+                    <select className="field" value={printMargins} onChange={(event) => setPrintMargins(Number(event.target.value))}>
+                      <option value={0}>0 mm · request borderless</option>
+                      <option value={5}>5 mm · standard</option>
+                      <option value={10}>10 mm · wide</option>
+                    </select>
+                  </label>
+                </div>
+                <label className="row-between">
+                  <span className="hint">Rotate pages to use paper orientation</span>
+                  <button type="button" className={`switch ${autoRotate ? 'is-on' : ''}`} onClick={() => setAutoRotate((value) => !value)} aria-pressed={autoRotate} />
+                </label>
+                <p className="hint" style={{ margin: 0 }}>
+                  Fit scales the full design inside the sheet. Actual size preserves its physical dimensions and may clip if the sheet is smaller. The browser dialog controls printer, copies, and duplex.
+                </p>
+              </section>
               {raster || format === 'video' ? (
                 <div>
                   <div className="row-between">
@@ -162,14 +248,19 @@ export function ExportDialog() {
               ) : null}
               {format === 'pdf' ? (
                 <label className="row-between">
-                  <span className="label">Bleed and crop marks, for print shops</span>
+                  <span className="label">Include bleed and crop marks in PDF</span>
                   <button className={`switch ${bleed ? 'is-on' : ''}`} onClick={() => setBleed((b) => !b)} aria-pressed={bleed} />
                 </label>
               ) : null}
               {error ? <div style={{ color: 'var(--danger)' }}>{error}</div> : null}
-              <button className="btn btn-primary btn-block btn-lg" onClick={run}>
-                <Icon name="download" /> Download {FORMATS.find((f) => f.id === format)?.name}
-              </button>
+              <div className="grid-2">
+                <button className="btn btn-outline btn-block btn-lg" onClick={() => void printSelectedPages()} disabled={!selectedPageIds.length}>
+                  <Icon name="print" /> Print {selectedPageIds.length === 1 ? 'page' : 'pages'}
+                </button>
+                <button className="btn btn-primary btn-block btn-lg" onClick={() => void run()}>
+                  <Icon name="download" /> Download {FORMATS.find((f) => f.id === format)?.name}
+                </button>
+              </div>
               <p className="hint" style={{ margin: 0 }}>
                 Rendered on this computer.
               </p>

@@ -1,6 +1,6 @@
 import { StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import "./index.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -14,7 +14,6 @@ import { Icon } from "./lib/icons";
 import { I18nProvider, useI18n } from "./lib/i18n";
 import PageLoading from "./components/PageLoading";
 import {
-  WorkspacePage,
   QuickPrintPage,
   EditorPage,
   PriceDeskPage,
@@ -22,6 +21,7 @@ import {
   SupportPage,
   AboutPage,
 } from "./pages/route-pages";
+import { QUICK_PRINT_PATH } from "./lib/routes";
 
 // Prevent FontAwesome from auto-inserting CSS (we already import it)
 config.autoAddCss = false;
@@ -85,8 +85,8 @@ function App() {
         <AppShell onOpenModal={openModal}>
           <Suspense fallback={<PageLoading />}>
             <Routes>
-              <Route path="/" element={<WorkspacePage />} />
-              <Route path="/print" element={<QuickPrintPage />} />
+              <Route path="/" element={<Navigate to="/editor" replace />} />
+              <Route path={QUICK_PRINT_PATH} element={<QuickPrintPage />} />
               <Route path="/editor/*" element={<EditorPage />} />
               <Route path="/price" element={<PriceDeskPage />} />
               <Route path="/resources" element={<ResourcesPage />} />
@@ -117,7 +117,7 @@ function NotFound() {
       </div>
       <h1 className="text-2xl font-bold">{t("notFound")}</h1>
       <p className="text-sm text-muted mt-1">{t("pageMissing")}</p>
-      <button className="btn btn-primary mt-4" onClick={() => nav("/")}>
+      <button className="btn btn-primary mt-4" onClick={() => nav("/editor")}>
         <Icon name="house" /> {t("backWorkspace")}
       </button>
     </div>

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useStorage } from "../lib/storage-hooks";
 import { storage } from "../lib/storage";
 import { useI18n } from "../lib/i18n";
+import { QUICK_PRINT_PATH } from "../lib/routes";
 
 export function MobileSearch({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -99,7 +100,7 @@ export function MoreSheet({
         <div className="label mb-2 px-1">{t("navigate")}</div>
         <div className="card overflow-hidden">
           <RowItem icon="house" label={t("workspace")} onClick={() => go("/")} />
-          <RowItem icon="print" label={t("quickPrint")} onClick={() => go("/print")} />
+          <RowItem icon="print" label={t("quickPrint")} onClick={() => go(QUICK_PRINT_PATH)} />
           <RowItem icon="edit" label={t("editor")} onClick={() => go("/editor")} />
           <RowItem icon="calculator" label={t("priceDesk")} onClick={() => go("/price")} />
           <RowItem icon="folder" label={t("resourceCenter")} onClick={() => go("/resources")} last />

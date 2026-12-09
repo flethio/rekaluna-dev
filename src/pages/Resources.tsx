@@ -6,6 +6,7 @@ import { storage, uid, type ResourceLink } from "../lib/storage";
 import { useToast } from "../lib/toast";
 import { Modal } from "../components/Modal";
 import { useI18n } from "../lib/i18n";
+import { QUICK_PRINT_PATH } from "../lib/routes";
 import { usePageMotion, useScrollReveal } from "../lib/motion";
 
 const LINUX_SCRIPT_URL = "/install/linux/epson-l3210.sh";
@@ -95,7 +96,7 @@ export default function ResourcesPage() {
           <h2 className="font-semibold">{t("builtinPhotoSheetTitle")}</h2>
           <p className="text-sm text-muted mt-0.5">{t("builtinPhotoSheetDescription")}</p>
         </div>
-        <button className="btn btn-primary" onClick={() => navigate("/print?tool=photo-sheet")}>
+        <button className="btn btn-primary" onClick={() => navigate(`${QUICK_PRINT_PATH}?tool=photo-sheet`)}>
           <Icon name="image" /> {t("openPhotoSheet")}
         </button>
       </section>

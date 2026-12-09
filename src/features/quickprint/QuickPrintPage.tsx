@@ -8,6 +8,7 @@ import { useI18n } from "../../lib/i18n";
 import PhotoSheetBuilder from "./PhotoSheetBuilder";
 import { usePageMotion, usePanelMotion } from "../../lib/motion";
 import { queueEditorTransfer } from "../editor/io/transfer";
+import { QUICK_PRINT_PATH } from "../../lib/routes";
 
 type PaperSize = "A4" | "F4" | "Letter" | "Legal";
 type Orientation = "portrait" | "landscape";
@@ -1562,7 +1563,7 @@ export default function QuickPrintPage() {
         mode={photoSheetWorkspace ? "workspace" : "modal"}
         onClose={() => {
           setPhotoSheetOpen(false);
-          if (photoSheetWorkspace) navigate("/print", { replace: true });
+          if (photoSheetWorkspace) navigate(QUICK_PRINT_PATH, { replace: true });
         }}
       />
 

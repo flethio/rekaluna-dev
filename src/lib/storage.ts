@@ -1,5 +1,6 @@
 // Centralized local storage layer for Rekaluna.
 // All persistence goes through here so nothing is scattered across the app.
+import { QUICK_PRINT_PATH } from "./routes";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -138,7 +139,7 @@ const CURATED_PRINT_RESOURCE_IDS = new Set([
 ]);
 
 const DEFAULT_FAVORITES: Favorite[] = [
-  { id: "/print", kind: "tool", label: "Quick Print", icon: "print", target: "/print" },
+  { id: QUICK_PRINT_PATH, kind: "tool", label: "Quick Print", icon: "print", target: QUICK_PRINT_PATH },
   { id: "/price", kind: "tool", label: "Price Desk", icon: "calculator", target: "/price" },
 ];
 
@@ -173,6 +174,12 @@ const DEFAULT_DATA: AppData = {
   resources: DEFAULT_RESOURCES,
 };
 
+function migrateFavoriteRoute(favorite: Favorite): Favorite {
+  return favorite.id === "/print" || favorite.target === "/print"
+    ? { ...favorite, id: QUICK_PRINT_PATH, target: QUICK_PRINT_PATH }
+    : favorite;
+}
+
 function read(): AppData {
   if (typeof window === "undefined") return structuredClone(DEFAULT_DATA);
   try {
@@ -206,7 +213,7 @@ function read(): AppData {
         photoSheet: { ...DEFAULT_SETTINGS.photoSheet, ...(parsed.settings?.photoSheet ?? {}) },
       },
       services: parsed.services && parsed.services.length ? parsed.services : DEFAULT_SERVICES,
-      favorites: parsed.favorites ?? DEFAULT_FAVORITES,
+      favorites: (parsed.favorites ?? DEFAULT_FAVORITES).map(migrateFavoriteRoute),
       recents: parsed.recents ?? [],
       resources,
     };
@@ -259,7 +266,7 @@ export const storage = {
           photoSheet: { ...DEFAULT_SETTINGS.photoSheet, ...(parsed.settings?.photoSheet ?? {}) },
         },
         services: Array.isArray(parsed.services) ? parsed.services : DEFAULT_SERVICES,
-        favorites: Array.isArray(parsed.favorites) ? parsed.favorites : DEFAULT_FAVORITES,
+        favorites: (Array.isArray(parsed.favorites) ? parsed.favorites : DEFAULT_FAVORITES).map(migrateFavoriteRoute),
         recents: Array.isArray(parsed.recents) ? parsed.recents : [],
         resources: Array.isArray(parsed.resources) ? parsed.resources : DEFAULT_RESOURCES,
       });

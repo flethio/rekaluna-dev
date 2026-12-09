@@ -5,6 +5,7 @@ import { useStorage } from "../lib/storage-hooks";
 import { storage } from "../lib/storage";
 import { useI18n } from "../lib/i18n";
 import { usePageMotion } from "../lib/motion";
+import { QUICK_PRINT_PATH } from "../lib/routes";
 
 function greetingKey() {
   const hour = new Date().getHours();
@@ -16,7 +17,7 @@ function greetingKey() {
 
 const QUICK = [
   { to: "/editor", label: "editor", icon: "edit", desc: "editorDesc" },
-  { to: "/print", label: "quickPrint", icon: "print", desc: "quickPrintDesc" },
+  { to: QUICK_PRINT_PATH, label: "quickPrint", icon: "print", desc: "quickPrintDesc" },
   { to: "/price", label: "priceDesk", icon: "calculator", desc: "priceDeskDesc" },
   { to: "/resources", label: "resources", icon: "folder", desc: "resourcesDesc" },
   { to: "/support", label: "support", icon: "heart", desc: "supportDesc" },
